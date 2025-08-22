@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Profile</title>
+</head>
+<body>
+  <h1>Welcome, {{.username}}!</h1>
+  <button onclick="logout()">Logout</button>
+  <script>
+    function logout() {
+      fetch("/api/logout", {
+        method: "POST",
+        credentials: "include"
+      }).then(() => {
+        window.location.href = "/";
+      });
+    }
+  </script>
+</body>
+</html>

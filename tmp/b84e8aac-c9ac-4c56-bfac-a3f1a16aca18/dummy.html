@@ -1,0 +1,405 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        
+        <title>Laporan Daftar Mahasiswa</title>
+                    <link href="./Laporan Daftar Mahasiswa_files/bootstrap.min.css" rel="stylesheet" type="text/css">
+            <link href="./Laporan Daftar Mahasiswa_files/font-awesome.min.css" rel="stylesheet" type="text/css">
+            <script src="./Laporan Daftar Mahasiswa_files/jquery.min.js.download"></script>
+            <script src="./Laporan Daftar Mahasiswa_files/forrep.js.download" type="text/javascript"></script>
+                <style type="text/css">
+                    body {
+                margin: 0 auto;
+            }
+            body, td, th {
+                font-family: 'Source Sans Pro', sans-serif;
+                font-size: 12px;
+            }
+            td, th {
+                vertical-align: top;
+            }
+            th {
+                text-align: center;
+            }
+            .font-normal th {
+                font-weight: normal;
+                vertical-align: middle;
+            }
+            .kop {
+                border-spacing: 0;
+                border-collapse: collapse;
+            }
+            .kop td {
+                padding: 0;
+                text-align: center;
+            }
+            .kop-univ td {
+                font-size: 16px;
+                line-height: 1.1;
+            }
+            .kop-fak td {
+                font-size: 24px;
+                font-weight: bold;
+                line-height: 1.1;
+            }
+            .kop-prodi td {
+                font-size: 18px;
+                font-weight: bold;
+                line-height: 1.1;
+                padding-bottom: 5px;
+            }
+            .header td, .header th {
+                font-size: 16px;
+            }
+            .mid td, .mid th {
+                font-size: 14px;
+            }
+            .center td, .center th {
+                text-align: center;
+                vertical-align: middle;
+            }
+            table.border {
+                border-collapse: collapse;
+            }
+            table.border td, table.border th {
+                border: 1px solid black;
+            }
+            tr.noborder td, tr.noborder th {
+                border: none;
+            }
+            hr {
+                margin: 10px auto;
+                border: 1px solid black;
+                border-width: 1px 0 0 0;
+            }
+            .text-center {
+                text-align: center;
+            }
+            .btn-flat {
+                -webkit-border-radius: 0;
+                -moz-border-radius: 0;
+                border-radius: 0;
+                -webkit-box-shadow: none;
+                -moz-box-shadow: none;
+                box-shadow: none;
+                border-width: 1px;
+            }
+            .btn.btn-primary {
+                background-color: #0052A2;
+                border-color: #008D4C;
+            }
+            .btn.btn-primary:hover, .btn.btn-primary:active, .btn.btn-primary.hover {
+                background-color: #008D4C;
+            }
+            .bg-info {
+                background-color: #D9EDF7;
+            }
+            .bg-success {
+                background-color: #DFF0D8;
+            }
+
+            .title{
+                font-size: 14px;
+                font-weight: bold;
+            }
+            .padded th, .padded td {
+                padding: 4px;
+            }
+            @media print {
+                .col-md-1, .col-md-2, .col-md-3, .col-md-4, .col-md-5, .col-md-6, .col-md-7, .col-md-8, .col-md-9, .col-md-10, .col-md-11, .col-md-12 {
+                  float: left;
+                }
+                .col-md-12 {
+                  width: 100%;
+                }
+                .col-md-11 {
+                  width: 91.66666666666666%;
+                }
+                .col-md-10 {
+                  width: 83.33333333333334%;
+                }
+                .col-md-9 {
+                  width: 75%;
+                }
+                .col-md-8 {
+                  width: 66.66666666666666%;
+                }
+                .col-md-7 {
+                  width: 58.333333333333336%;
+                }
+                .col-md-6 {
+                  width: 50%;
+                }
+                .col-md-5 {
+                  width: 41.66666666666667%;
+                }
+                .col-md-4 {
+                  width: 33.33333333333333%;
+                 }
+                 .col-md-3 {
+                   width: 25%;
+                 }
+                 .col-md-2 {
+                   width: 16.666666666666664%;
+                 }
+                 .col-md-1 {
+                  width: 8.333333333333332%;
+                 }
+            }
+
+            .footer {
+                background-color: #fab619;
+                height: 36px;
+                width: 100%;
+                margin-top: 20px;
+                position: relative;
+            }
+            .footer::after {
+                position: absolute;
+                right: 0;
+                bottom: 0;
+                content: url('https://assets.siakadcloud.com/assets/v1/img/obe/object-footer.svg');
+                height: 61px;
+            }
+
+            @media print {
+                .footer.no-print {
+                    display: none;
+                }
+                .navbar.navbar-default{
+                    display: none !important;
+                    position: absolute;
+                    top: -9999px;
+                    left: -9999px;
+                }
+            }
+                    </style>
+    </head>
+    <body style="">
+                    <nav class="navbar navbar-default">
+                <div class="container">
+                    <p class="navbar-brand">Laporan Daftar Mahasiswa</p>
+                    <button type="button" class="btn btn-info btn-flat navbar-btn navbar-right" data-type="print"><i class="fa fa-print"></i> Cetak</button>
+                                                        </div>
+            </nav>
+        
+        <div align="center">
+            <div style="width:1200px">
+                <style type="text/css">
+    .border tr td,
+    .border tr th,
+    .border thead tr th,
+    .border tbody tr td {
+        border: 1px solid #000;
+        mso-number-format: \@;
+    }
+</style>
+<table style="width: 100%;">
+<tbody>
+<tr>
+<td style="width: 15%;" align="center"><img src="./Laporan Daftar Mahasiswa_files/RqrIpeF.png" alt="" width="93" height="98"></td>
+<td align="center">
+<p>KEMENTERIAN PENDIDIKAN TINGGI, SAINS, DAN TEKNOLOGI<br><strong>UNIVERSITAS TANJUNGPURA</strong><br>Jl. Prof. Dr.H. Hadari Nawawi Pontianak 78124<br>Telp/Fax : (0561) 739630 Surel : <a href="mailto:untan_59@untan.ac.id">untan_59@untan.ac.id</a><br>Laman : https://untan.ac.id</p>
+</td>
+</tr>
+</tbody>
+</table>
+<hr style="border: 0; border-top: 5px double #8c8c8c; margin-top: 0;">
+<div align="center">
+        <div class="title" style="margin-bottom: 20px">
+        LAPORAN DAFTAR MAHASISWA    </div>
+                <table style="text-align:left;margin-bottom: 20px" border="0" width="1200px" cellpadding="5" cellspacing="0">
+                            <tbody><tr class="left">
+                    <td width="12%"><strong>Program Studi</strong></td>
+                    <td width="1%">:</td>
+                    <td width="34%">S1 - Informatika</td>
+                                            <td width="6%">&nbsp;</td>
+                        <td width="12%"><strong>Periode Masuk</strong></td>
+                        <td width="1%">:</td>
+                        <td width="34%">Periode 2022 Ganjil</td>
+                                    </tr>
+                            <tr class="left">
+                    <td width="12%"><strong>Status Mahasiswa</strong></td>
+                    <td width="1%">:</td>
+                    <td width="34%">Semua Status</td>
+                                            <td width="6%">&nbsp;</td>
+                        <td width="12%"><strong>Sistem Kuliah</strong></td>
+                        <td width="1%">:</td>
+                        <td width="34%">Semua Sistem Kuliah</td>
+                                    </tr>
+                            <tr class="left">
+                    <td width="12%"><strong>Kelas Mahasiswa</strong></td>
+                    <td width="1%">:</td>
+                    <td width="34%">Semua Kelas Mahasiswa</td>
+                                            <td width="6%">&nbsp;</td>
+                        <td width="12%"><strong>Jalur Pendaftaran</strong></td>
+                        <td width="1%">:</td>
+                        <td width="34%">Semua Jalur</td>
+                                    </tr>
+                            <tr class="left">
+                    <td width="12%"><strong>Gelombang</strong></td>
+                    <td width="1%">:</td>
+                    <td width="34%">Semua Gelombang</td>
+                                            <td width="6%">&nbsp;</td>
+                        <td width="12%"><strong>Konsentrasi</strong></td>
+                        <td width="1%">:</td>
+                        <td width="34%">Semua Konsentrasi</td>
+                                    </tr>
+                            <tr class="left">
+                    <td width="12%"><strong>Periode Semester</strong></td>
+                    <td width="1%">:</td>
+                    <td width="34%">Semua Periode Semester</td>
+                                            <td width="6%">&nbsp;</td>
+                        <td width="12%"><strong>Status Semester</strong></td>
+                        <td width="1%">:</td>
+                        <td width="34%">Semua Status Semester</td>
+                                    </tr>
+                    </tbody></table>
+            <table class="border" style="text-align:left;margin-bottom: 20px" border="1" width="1200px" cellpadding="5" cellspacing="0">
+        <thead>
+            <tr>
+                                    <th class="text-center">No.</th>
+                                    <th class="text-center">Pas Foto</th>
+                                    <th class="text-center">NIM</th>
+                                    <th class="text-center">Nama</th>
+                                    <th class="text-center">NIK</th>
+                                    <th class="text-center">JK</th>
+                                    <th class="text-center">Nama Ibu</th>
+                                    <th class="text-center">Agama</th>
+                                    <th class="text-center">Kelas Perkuliahan</th>
+                                    <th class="text-center">Tempat Lahir</th>
+                                    <th class="text-center">Tanggal Lahir</th>
+                                    <th class="text-center">Alamat</th>
+                                    <th class="text-center">HP</th>
+                                    <th class="text-center">Email Kampus</th>
+                                    <th class="text-center">Email Pribadi</th>
+                                    <th class="text-center">Berkebutuhan Khusus</th>
+                                    <th class="text-center">Tanggal Lahir Ijazah Elektronik</th>
+                                    <th class="text-center">Penerima Beasiswa</th>
+                            </tr>
+        </thead>
+        <tbody>
+                    <tr>
+                            <td height="60" style="vertical-align:middle;;text-align:center">
+                    1                </td>
+                            <td style="vertical-align:middle;;text-align:center">
+                    <img src="./Laporan Daftar Mahasiswa_files/D1041221100.jpg" style="display:block; width:3cm; height:4cm;">                </td>
+                            <td style="vertical-align:middle;;text-align:center">
+                    D1041221100                </td>
+                            <td style="vertical-align:middle;">
+                    SPONGEBOB SQUAREPANTS                </td>
+                            <td style="vertical-align:middle;;text-align:center">
+                                    </td>
+                            <td style="vertical-align:middle;;text-align:center">
+                                    </td>
+                            <td style="vertical-align:middle;">
+                    MARGARET                </td>
+                            <td style="vertical-align:middle;;text-align:center">
+                    Lainnya                </td>
+                            <td style="vertical-align:middle;;text-align:center">
+                                    </td>
+                            <td style="vertical-align:middle;;text-align:center">
+                    Bikini Bottom                </td>
+                            <td style="vertical-align:middle;;text-align:center">
+                    1 Januari 2000                </td>
+                            <td style="min-width: 130px;;vertical-align:middle;">
+                    Bikini Bottom                </td>
+                            <td style="vertical-align:middle;;text-align:center">
+                    08000000000                </td>
+                            <td style="vertical-align:middle;;text-align:center">
+                    spongebob@nick.com                </td>
+                            <td style="vertical-align:middle;;text-align:center">
+                    spongebob@nick.com                </td>
+                            <td style="vertical-align:middle;">
+                                    </td>
+                            <td>
+                                    </td>
+                            <td>
+                                    </td>
+                    </tr>
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            </tbody>
+    </table>
+    
+    
+
+    
+    
+    
+
+    
+    
+    
+
+    
+    
+    
+
+    
+</div>
+<div style="width:300px;float: right;margin-top: 30px;">
+    Pontianak, 12 Maret 2025<br>
+     Informatika<br><br><br><br><br>
+</div>
+
+<div style="page-break-after:always;clear: both;"></div>                <style>
+    /* Watermark-style footer */
+    .footprint {
+        display: block;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        text-align: left;
+        font-size: 5px;
+    }
+
+    @media print {
+        .footprint {
+            display: block;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            text-align: left;
+            font-size: 5px;
+        }
+    }
+
+    @page {
+        /* margin-bottom: 0; */
+    }
+</style>
+<div class="footprint">
+    <div>
+        Dicetak oleh: Dr. Ir. YUS SHOLVA, ST., MT., pada 12 Maret 2025 13:04:49 WIB | satu.untan.ac.id/siakad/rep_daftarmhs    </div>
+</div>            </div>
+        </div>
+
+        <!-- Tambahan footer untuk laporan OBE -->
+        
+        <!-- tambahan -->
+        <script src="./Laporan Daftar Mahasiswa_files/forrep.js.download" type="text/javascript"></script>
+
+        <script type="text/javascript">
+            var list = "/siakad/repp_daftarmhs";
+        </script>
+            
+
+</body></html>

@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>Portal - Teknik Informatika Universitas Tanjungpura</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fomantic-ui@2.9.4/dist/semantic.css">
+    <script src="https://cdn.jsdelivr.net/npm/fomantic-ui@2.9.4/dist/semantic.js"></script>
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.3.0/css/dataTables.semanticui.min.css">
+
+    <script src="https://cdn.datatables.net/2.3.0/js/dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/2.3.0/js/dataTables.semanticui.min.js"></script>
+    <link rel="stylesheet" href="libs/semantic-ui-alerts.css">
+    <script type="text/javascript" src="libs/semantic-ui-alerts.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/app.js"></script>
+
+    <!-- <script src="../libs/Chartjs/dist/Chart.bundle.js"></script>
+     -->
+    <style>
+      tfoot {
+        display: table-header-group;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="ui segment" style="position:fixed;height:100%;width:100%;display:none;top:0;left:0;margin:0rem 0rem !important;z-index:2000 !important" id="loaderSegment">
+      <div class="ui active inverted dimmer">
+        <div class="ui large blue text loader">
+          <h3 class="ui blue header">Tunggu Sebentar . . .</h3>
+        </div>
+      </div>
+      <p></p>
+      <p></p>
+      <p></p>
+    </div>
+    <div class="ui inverted labeled icon left inline vertical sidebar menu">
+      <a id="x" name="tablinks" class="item active" onclick="openTab(event, 'mahasiswa','menu')">
+        <i class="user graduate icon"></i> Mahasiswa </a>
+      <a name="tablinks" class="item" onclick="openTab(event, 'datamahasiswa','menu')">
+        <i class="table icon"></i> Impor Data Mahasiswa </a>
+    </div>
+    <div class="pusher">
+      <div class="ui top inverted attached  sticky menu">
+        <a class="item" onClick="sideBar()">
+          <i class="sidebar icon"></i>
+        </a>
+        <div class="item">
+          <h1 class="ui inverted header" id="page-title"></h1>
+        </div>
+      </div>
+      <div id="content" class="ui basic segment">
+        <div name="tabcontent" id="mahasiswa" class="ui stackable grid">
+          <div class="six wide column">
+            <div class="ui segment">
+              <span class="ui large text">Jumlah Mahasiswa</span>
+              <button class="ui icon right floated button" onClick="showTable(t1)">
+                <i class="ui table icon"></i>
+              </button>
+              <div class="ui divider"></div>
+              <div id="c1">
+                <canvas id="chart1" class="minchart"></canvas>
+              </div>
+              <table id="t1" class="ui definition unstackable selectable table">
+                <thead>
+                  <tr>
+                    <th>Tahun</th>
+                    <th>Reguler</th>
+                    <th>PPAPK</th>
+                    <th>Total</th>
+                  </tr>
+                </thead>
+                <tbody id="dash1td1"></tbody>
+                <tbody id="dash1td2"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="four wide column">
+            <div class="ui stackable grid">
+              <div class="sixteen wide column">
+                <div class="row">
+                  <div class="ui segment">
+                    <span class="ui large text">Jenis Kelamin</span>
+                    <button class="ui icon right floated button" onClick="showTable(t2)">
+                      <i class="ui table icon"></i>
+                    </button>
+                    <div class="ui divider"></div>
+                    <div id="c2">
+                      <canvas id="chart2"></canvas>
+                    </div>
+                    <table id="t2" class="ui definition unstackable selectable table">
+                      <thead>
+                        <tr>
+                          <th>Keterangan</th>
+                          <th>Jumlah</th>
+                          <th>Persentase(%)</th>
+                        </tr>
+                      </thead>
+                      <tbody id="dash2td1"></tbody>
+                      <tbody id="dash2td2"></tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class="ui hidden divider"></div>
+                <div class="row">
+                  <div class="ui segment">
+                    <span class="ui large text">Agama</span>
+                    <button class="ui icon right floated button" onClick="showTable(t3)">
+                      <i class="ui table icon"></i>
+                    </button>
+                    <div class="ui divider"></div>
+                    <div id="c3">
+                      <canvas id="chart3"></canvas>
+                    </div>
+                    <table id="t3" class="ui definition unstackable selectable table">
+                      <thead>
+                        <tr>
+                          <th>Keterangan</th>
+                          <th>Jumlah</th>
+                          <th>Persentase(%)</th>
+                        </tr>
+                      </thead>
+                      <tbody id="dash3td1"></tbody>
+                      <tbody id="dash3td2"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- <div class="five wide column">
+            <div class="ui segment">
+              <span class="ui large text">Jalur Penerimaan</span>
+              <button class="ui icon right floated button" onClick="showTable(t4)">
+                <i class="ui table icon"></i>
+              </button>
+              <div class="ui divider"></div>
+              <div id="c4">
+                <canvas id="chart4"></canvas>
+              </div>
+              <table id="t4" class="ui definition unstackable selectable table">
+                <thead>
+                  <tr>
+                    <th>Keterangan</th>
+                    <th>Jumlah</th>
+                    <th>Persentase(%)</th>
+                  </tr>
+                </thead>
+                <tbody id="dash4td1"></tbody>
+                <tbody id="dash4td2"></tbody>
+              </table>
+            </div>
+          </div> -->
+          <div class="five wide column">
+            <div class="ui stackable grid">
+              <div class="sixteen wide column">
+                <div class="row">
+                  <div class="ui segment">
+                    <span class="ui large text">Jalur Penerimaan</span>
+                    <button class="ui icon right floated button" onClick="showTable(t4)">
+                      <i class="ui table icon"></i>
+                    </button>
+                    <div class="ui divider"></div>
+                    <div id="c4">
+                      <canvas id="chart4"></canvas>
+                    </div>
+                    <table id="t4" class="ui definition unstackable selectable table">
+                      <thead>
+                        <tr>
+                          <th>Keterangan</th>
+                          <th>Jumlah</th>
+                          <th>Persentase(%)</th>
+                        </tr>
+                      </thead>
+                      <tbody id="dash4td1"></tbody>
+                      <tbody id="dash4td2"></tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class="ui hidden divider"></div>
+                <div class="row">
+                  <div class="ui segment">
+                    <span class="ui large text">Asal Sekolah</span>
+                    <button class="ui icon right floated button" onClick="showTable(t5)">
+                      <i class="ui table icon"></i>
+                    </button>
+                    <div class="ui divider"></div>
+                    <div id="c5">
+                      <canvas id="chart5"></canvas>
+                    </div>
+                    <table id="t5" class="ui definition unstackable selectable table">
+                      <thead>
+                        <tr>
+                          <th>Keterangan</th>
+                          <th>Jumlah</th>
+                          <th>Persentase(%)</th>
+                        </tr>
+                      </thead>
+                      <tbody id="dash5td1"></tbody>
+                      <tbody id="dash5td2"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div name="tabcontent" id="datamahasiswa" class="ui stackable grid">
+          <div class="sixteen wide column">
+            <div class="ui segment" style="margin-top:0rem">
+              <div class="ui equal width form" id="formAngkatanDataMahasiswa">
+                <div class="fields">
+                  <div class="field">
+                    <label>Tahun Ajaran</label>
+                    <select name="angkatanDataMahasiswa" class="ui dropdown">
+                      <!-- TODO: Generate by server -->
+                      <option value='2024'>2024</option>
+                      <option value='2023'>2023</option>
+                      <option value='2022'>2022</option>
+                      <option value='2021'>2021</option>
+                      <option value='2020'>2020</option>
+                      <option value='2019'>2019</option>
+                      <option value='2018'>2018</option>
+                      <option value='2017'>2017</option>
+                      <option value='2016'>2016</option>
+                      <option value='2015'>2015</option>
+                      <option value='2014'>2014</option>
+                      <option value='2013'>2013</option>
+                      <option value='2012'>2012</option>
+                      <option value='2011'>2011</option>
+                      <option value="all">Semua Angkatan</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label style="color: white;">.</label>
+                    <button class="ui blue button" onClick="refreshTabelKerjaPraktek()">Filter</button>
+                    <button class="ui green button" onclick="showKerjaPraktekFormModal()">
+                    <i class="cloud icon"></i> Upload
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="margin:auto;" id="kerjapraktek" class="ui stackable grid">
+            <div class="sixteen wide column">
+              <div class="ui very padded text segment">
+                <div id="tabelKerjaPraktek_wrapper" class="dataTables_wrapper dt-semanticUI no-footer">
+                  <div class="ui stackable grid">
+                    <div class="row dt-table">
+                      <div class="sixteen wide column">
+                        <table class="ui selectable celled table dataTable no-footer" id="tabelKerjaPraktek" role="grid" aria-describedby="tabelKerjaPraktek_info" style="width: 100%">
+                          <thead>
+                            <tr role="row">
+                              <th class="sorting_disabled" >No.</th>
+                              <th class="sorting_disabled" >Foto</th>
+                              <th class="sorting_disabled" >NIM</th>
+                              <th class="sorting_disabled" >Nama Lengkap</th>
+                              <th class="three wide sorting_disabled" >Aksi</th>
+                            </tr>
+                          </thead>
+                          <tbody></tbody>
+                        </table>
+                        <div id="tabelKerjaPraktek_processing" class="dataTables_processing ui segment" style="display: none;">Processing...</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="ui dimmer modals page transition hidden">
+            <div class="ui modal front transition hidden" id="mahasiswaDetailModal">
+              <i class="close icon"></i>
+              <div class="header"> Detail Data Mahasiswa </div>
+              <div class="scrolling content">
+                <div class="ui two column centered grid">
+                  <div class="column">
+                    <div class="ui form" style="padding-bottom:2rem">
+                      <h3 class="ui blue header">Biodata Mahasiswa</h3>
+                      <div class="field">
+                        <label>NIM</label>
+                        <span id="nim_mhs">-</span>
+                      </div>
+                      <div class="field">
+                        <label>Foto</label>
+                        <span id="foto_mhs">-</span>
+                      </div>
+                      <div class="fields">
+                        <div class="field">
+                          <label>Nama Lengkap</label>
+                          <span id="nama_mhs">-</span>
+                        </div>
+                        <div class="field">
+                          <label>Asal Instansi</label>
+                          <span id="asalinstansi_mhs">-</span>
+                        </div>
+                      </div>
+                      <div class="fields">
+                        <div class="field">
+                          <label>NIK</label>
+                          <span id="nik_mhs">-</span>
+                        </div>
+                        <div class="field">
+                          <label>NISN</label>
+                          <span id="nisn_mhs">-</span>
+                        </div>
+                      </div>
+                      <div class="field">
+                        <label>Jenis Kelamin</label>
+                        <span id="jk_mhs">-</span>
+                      </div>
+                      <div class="field">
+                        <label>Agama</label>
+                        <span id="agama_mhs">-</span>
+                      </div>
+                      <div class="fields">
+                        <div class="field">
+                          <label>Tempat Lahir</label>
+                          <span id="tempatlahir_mhs">-</span>
+                        </div>
+                        <div class="field">
+                          <label>Tanggal Lahir</label>
+                          <span id="tanggallahir_mhs">-</span>
+                        </div>
+                      </div>
+                      <h3 class="ui blue header">Data Domisili</h3>
+                      <div class="field">
+                        <label>Alamat</label>
+                        <span id="alamat_mhs">-</span>
+                      </div>
+                      <div class="fields">
+                        <div class="field">
+                          <label>RT</label>
+                          <span id="rt_mhs">-</span>
+                        </div>
+                        <div class="field">
+                          <label>RW</label>
+                          <span id="rw_mhs">-</span>
+                        </div>
+                      </div>
+                      <div class="fields">
+                        <div class="field">
+                          <label>Dusun</label>
+                          <span id="dusun_mhs">-</span>
+                        </div>
+                        <div class="field">
+                          <label>Desa/Kelurahan</label>
+                          <span id="kelurahan_mhs">-</span>
+                        </div>
+                      </div>
+                      <div class="fields">
+                        <div class="field">
+                          <label>Kecamatan</label>
+                          <span id="kecamatan_mhs">-</span>
+                        </div>
+                        <div class="field">
+                          <label>Kabupaten/Kota</label>
+                          <span id="kabkota_mhs">-</span>
+                        </div>
+                      </div>
+                      <div class="fields">
+                        <div class="field">
+                          <label>Provinsi</label>
+                          <span id="provinsi_mhs">-</span>
+                        </div>
+                        <div class="field">
+                          <label>Kode Pos</label>
+                          <span id="kodepos_mhs">-</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="column">
+                    <div class="ui form" style="padding-bottom:2rem">
+                      <div class="field">
+                        <label>No. HP</label>
+                        <span id="nohp_mhs">-</span>
+                      </div>
+                      <div class="field">
+                        <label>Email Pribadi</label>
+                        <span id="emailpribadi_mhs">-</span>
+                      </div>
+                      <div class="field">
+                        <label>Email Kampus</label>
+                        <span id="emailkampus_mhs">-</span>
+                      </div>
+                      <div class="field">
+                        <label>Berkebutuhan Khusus</label>
+                        <span id="berkebutuhankhusus_mhs">-</span>
+                      </div>
+                      <div class="field">
+                        <label>Tanggal Lahir Ijazah Elektronik</label>
+                        <span id="tanggallahirijazahelektronik_mhs">-</span>
+                      </div>
+                      <div class="field">
+                        <label>Penerima Beasiswa</label>
+                        <span id="penerimabeasiswa_mhs">-</span>
+                      </div>
+                      <h3 class="ui blue header">Data Orang Tua</h3>
+                      <div class="fields">
+                        <div class="field">
+                          <label>Nama Ayah</label>
+                          <span id="namaayah_mhs">-</span>
+                        </div>
+                        <div class="field">
+                          <label>Pekerjaan Ayah</label>
+                          <span id="pekerjaanayah_mhs">-</span>
+                        </div>
+                      </div>
+                      <div class="fields">
+                        <div class="field">
+                          <label>Penghasilan Ayah</label>
+                          <span id="penghasilanayah_mhs">-</span>
+                        </div>
+                        <div class="field">
+                          <label>Berkebutuhan Khusus (Ayah)</label>
+                          <span id="khususayah_mhs">-</span>
+                        </div>
+                      </div>
+                      <div class="fields">
+                        <div class="field">
+                          <label>Nama Ibu</label>
+                          <span id="namaibu_mhs">-</span>
+                        </div>
+                        <div class="field">
+                          <label>Pekerjaan Ibu</label>
+                          <span id="pekerjaanibu_mhs">-</span>
+                        </div>
+                      </div>
+                      <div class="fields">
+                        <div class="field">
+                          <label>Penghasilan Ibu</label>
+                          <span id="penghasilanibu_mhs">-</span>
+                        </div>
+                        <div class="field">
+                          <label>Berkebutuhan Khusus (Ibu)</label>
+                          <span id="khususibu_mhs">-</span>
+                        </div>
+                      </div>
+                      <h3 class="ui blue header">Nilai UN</h3>
+                      <div class="field">
+                        <label>Nilai Bahasa Indonesia</label>
+                        <span id="nilaibindo_mhs">-</span>
+                      </div>
+                      <div class="field">
+                        <label>Nilai Bahasa Inggris</label>
+                        <span id="nilaibing_mhs">-</span>
+                      </div>
+                      <div class="field">
+                        <label>Nilai Matematika</label>
+                        <div class="ui fluid input">
+                          <span id="nilaimtk_mhs">-</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div name="tabcontent" id="pengaturan" class="ui stackable grid">
+          <div class="sixteen wide column">
+            <div class="ui segment" style="margin-top:0rem">
+              <span class="ui large text">Tahun/Semester Ajaran</span>
+              <div class="ui divider"></div>
+              <div class="ui equal width form" id="formSemesterTahunAjaran" style="margin-bottom:2rem">
+                <h3 class="ui blue header">Sistem</h3>
+                <div class="fields">
+                  <div class="field">
+                    <label>Tahun Ajaran</label>
+                    <select name="tahunAjaran" class="ui dropdown">
+                      <option value='2025'>2025</option>
+                      <option value='2024'>2024</option>
+                      <option value='2023'>2023</option>
+                      <option value='2022'>2022</option>
+                      <option value='2021'>2021</option>
+                      <option value='2020'>2020</option>
+                      <option value='2019'>2019</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>Semester</label>
+                    <select name="semesterAjaran" class="ui dropdown">
+                      <option value="GASAL">GASAL</option>
+                      <option value="GENAP">GENAP</option>
+                    </select>
+                  </div>
+                </div>
+                <h3 class="ui blue header">Pra LIRS</h3>
+                <div class="fields">
+                  <div class="field">
+                    <label>Tahun Ajaran</label>
+                    <select name="tahunAjaranPralirs" class="ui dropdown">
+                      <option value='2025'>2025</option>
+                      <option value='2024'>2024</option>
+                      <option value='2023'>2023</option>
+                      <option value='2022'>2022</option>
+                      <option value='2021'>2021</option>
+                      <option value='2020'>2020</option>
+                      <option value='2019'>2019</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>Semester</label>
+                    <select name="semesterAjaranPralirs" class="ui dropdown">
+                      <option value="GASAL">GASAL</option>
+                      <option value="GENAP">GENAP</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field">
+                  <label>Status Kerja Praktek</label>
+                  <select name="dropdownStatusKerjaPraktek" id="dropdownStatusKerjaPraktek" class="ui dropdown">
+                    <option value="1">BUKA</option>
+                    <option value="0">TUTUP</option>
+                  </select>
+                </div>
+              </div>
+              <button class="ui blue button" onClick="simpanTahunAjaran()">Simpan</button>
+            </div>
+          </div>
+          <div class="seven wide column">
+            <div class="ui segment">
+              <span class="ui large text">Mahasiswa</span>
+              <button onClick="showPengaturanMahasiswa()" class="ui right floated primary button"> Tambah Angkatan </button>
+              <div class="ui divider"></div>
+              <table class="ui table">
+                <thead>
+                  <tr>
+                    <th>No.</th>
+                    <th>Angkatan</th>
+                    <th>Program</th>
+                    <th></th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="tbsettingmhs"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="seven wide column" style="display:none">
+            <div class="ui segment">
+              <span class="ui large text">Dosen</span>
+              <button class="ui right floated primary button">Tambah Dosen</button>
+              <div class="ui divider"></div>
+              <table class="ui table">
+                <thead>
+                  <tr>
+                    <th>No.</th>
+                    <th>Nama Dosen</th>
+                    <th></th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="tbsettingmhs"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="ui dimmer modals page transition hidden"><div class="ui modal transition hidden" id="kerjaPraktekFormModal"><div class="ui inverted dimmer"></div>
+        <i class="close icon"></i>
+        <div class="header" id="titleKerjaPraktekForm"></div>
+        <div class="scrolling content">
+            <div class="ui equal width form" id="formKerjaPraktek" style="padding-bottom:2rem">
+              <div class="field">
+                </div>
+              <div class="ui file input">
+              <input type="file" id="fileInput">
+              </div>
+            </div>
+        </div>
+        <div class="actions">
+          <div class="ui cancel button">BATAL</div>
+          <div class="ui positive button" id="simpanDataMhs">SIMPAN</div>
+        </div>
+      </div></div>
+  </body>
+</html>

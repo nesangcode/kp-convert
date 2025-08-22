@@ -1,0 +1,52 @@
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #F1F8FB;
+}
+
+.webLogin {
+  background-color: white;
+  float: none;
+  position: absolute;
+  width: 350px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 2rem 3rem;
+  -webkit-box-shadow: 12px 14px 16px -9px rgba(0, 0, 0, 0.75);
+  -moz-box-shadow: 12px 14px 16px -9px rgba(0, 0, 0, 0.75);
+  box-shadow: 12px 14px 16px -9px rgba(0, 0, 0, 0.75);
+  border-radius: 25px;
+  border: 1px solid #EBEBEA; 
+}
+
+.webLoginNew {
+  margin: 2rem 2rem;
+  background-color: white;
+  float: none;
+  padding: 2rem 3rem;
+  -webkit-box-shadow: 12px 14px 16px -9px rgba(0, 0, 0, 0.75);
+  -moz-box-shadow: 12px 14px 16px -9px rgba(0, 0, 0, 0.75);
+  box-shadow: 12px 14px 16px -9px rgba(0, 0, 0, 0.75);
+  border-radius: 25px;
+  border: 1px solid #EBEBEA; 
+}
+
+.blueColor {
+  color: #2185D0 !important;
+}
+
+.rightFloated {
+  float: right;
+}
+
+.cursorLink {
+  cursor: pointer;
+}
+
+.fitButton{
+  background-color : transparent;
+  border-color : transparent;
+}

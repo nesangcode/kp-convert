@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Wilayah Indonesia Selection</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.4.2/dist/semantic.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/semantic-ui@2.4.2/dist/semantic.min.js"></script>
+  <style>
+    body {
+      padding: 2em;
+      background: #f9f9f9;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ui container">
+    <h2 class="ui header">Pilih Wilayah Indonesia</h2>
+    <div class="ui form">
+      <div class="field">
+        <label>Provinsi</label>
+        <select id="provinsi" class="ui search dropdown">
+          <option value="">Pilih Provinsi</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Kabupaten / Kota</label>
+        <select id="kabupaten" class="ui search dropdown">
+          <option value="">Pilih Kabupaten/Kota</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Kecamatan</label>
+        <select id="kecamatan" class="ui search dropdown">
+          <option value="">Pilih Kecamatan</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Kelurahan / Desa</label>
+        <select id="kelurahan" class="ui search dropdown">
+          <option value="">Pilih Kelurahan/Desa</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let provinsiData = [], kabupatenData = [], kecamatanData = [], kelurahanData = [];
+
+    // Load all JSON files first
+    async function loadData() {
+      provinsiData = await $.getJSON('assets/provinsi.json');
+      kabupatenData = await $.getJSON('assets/kabkota.json');
+      kecamatanData = await $.getJSON('assets/kecamatan.json');
+      kelurahanData = await $.getJSON('assets/kelurahan.json');
+      populateProvinsi();
+    }
+
+    function populateProvinsi() {
+      const select = $('#provinsi');
+      select.html('<option value="">Pilih Provinsi</option>');
+      provinsiData.forEach(p => {
+        select.append(`<option value="${p.id}">${p.name}</option>`);
+      });
+      select.dropdown('refresh');
+    }
+
+    function populateKabupaten(provinsiId) {
+      const select = $('#kabupaten');
+      select.html('<option value="">Pilih Kabupaten/Kota</option>');
+      kabupatenData
+        .filter(k => k.id_provinsi === provinsiId)
+        .forEach(k => {
+          select.append(`<option value="${k.id}">${k.name}</option>`);
+        });
+      select.dropdown('refresh').dropdown('clear');
+      $('#kecamatan').html('<option value="">Pilih Kecamatan</option>').dropdown('refresh');
+      $('#kelurahan').html('<option value="">Pilih Kelurahan/Desa</option>').dropdown('refresh');
+    }
+
+    function populateKecamatan(kabupatenId) {
+      const select = $('#kecamatan');
+      select.html('<option value="">Pilih Kecamatan</option>');
+      kecamatanData
+        .filter(kec => kec.id_kabkota === kabupatenId)
+        .forEach(kec => {
+          select.append(`<option value="${kec.id}">${kec.name}</option>`);
+        });
+      select.dropdown('refresh').dropdown('clear');
+      $('#kelurahan').html('<option value="">Pilih Kelurahan/Desa</option>').dropdown('refresh');
+    }
+
+    function populateKelurahan(kecamatanId) {
+      const select = $('#kelurahan');
+      select.html('<option value="">Pilih Kelurahan/Desa</option>');
+      kelurahanData
+        .filter(kel => kel.id_kecamatan === kecamatanId)
+        .forEach(kel => {
+          select.append(`<option value="${kel.id}">${kel.name}</option>`);
+        });
+      select.dropdown('refresh').dropdown('clear');
+    }
+
+    $(document).ready(function () {
+      $('.ui.search.dropdown').dropdown({
+        fullTextSearch: true
+      });
+
+      // Load all JSON files
+      loadData();
+
+      // Event binding
+      $('#provinsi').on('change', function () {
+        const id = $(this).val();
+        populateKabupaten(id);
+        populateKecamatan(0);
+        populateKelurahan(0);
+      });
+
+      $('#kabupaten').on('change', function () {
+        const id = $(this).val();
+        populateKecamatan(id);
+        populateKelurahan(0);
+      });
+
+      $('#kecamatan').on('change', function () {
+        const id = $(this).val();
+        populateKelurahan(id);
+      });
+    });
+  </script>
+
+</body>
+</html>

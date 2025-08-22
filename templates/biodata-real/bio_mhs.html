@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<!-- saved from url=(0014)about:internet -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Biodata Mahasiswa - Teknik Informatika Universitas Tanjungpura</title>
+    <link rel="shortcut icon" type="image/x-icon" href="https://informatika.untan.ac.id/biodata/images/icon.gif">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="../bio_mhs_files/style_2.css">
+    <!-- <link rel="stylesheet" href="./bio_mhs_files/semantic.css"> -->
+    <link rel="stylesheet" href="../bio_mhs_files/datatables.min.css">
+
+    <script>
+    </script>    
+    <script type="text/javascript" src="../bio_mhs_files/jquery-3.3.1.min.js"></script>
+    <script src="../bio_mhs_files/Chart.bundle.js"></script><style type="text/css">/* Chart.js */
+@-webkit-keyframes chartjs-render-animation{from{opacity:0.99}to{opacity:1}}@keyframes chartjs-render-animation{from{opacity:0.99}to{opacity:1}}.chartjs-render-monitor{-webkit-animation:chartjs-render-animation 0.001s;animation:chartjs-render-animation 0.001s;}</style>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fomantic-ui@2.9.4/dist/semantic.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/fomantic-ui@2.9.4/dist/semantic.min.js"></script>
+    <!-- <script type="text/javascript" src="./bio_mhs_files/semantic.js"></script> -->
+    <!-- <script type="text/javascript" src="./bio_mhs_files/datatables.js"></script> -->
+    <script type="text/javascript" src="../bio_mhs_files/app.js"></script>
+
+</head>
+
+<body>
+<div class="ui segment" style="position:fixed;height:100%;width:100%;display:none;top:0;left:0;margin:0rem 0rem !important;z-index:2000 !important" id="loaderSegment">
+      <div class="ui active inverted dimmer">
+        <div class="ui large blue text loader">
+          <h3 class="ui blue header">Tunggu Sebentar . . .</h3>
+        </div>
+      </div>
+      <p></p>
+      <p></p>
+      <p></p>
+    </div>
+
+    <div class="ui stackable grid">
+        <div class="sixteen wide column">
+            <div class="ui inverted huge sticky biruteknik" style="padding:15px;">
+                <img class="ui middle aligned medium image" style="padding-left:15px;" src="../bio_mhs_files/logo.png">
+                <!-- <button class="ui primary right floated button" onClick="showLogout()">Logout</button> -->
+                <button class="ui primary right floated button" onclick="window.location.href='/api/logout';">Logout</button>
+            </div>
+        </div>
+        <div class="sixteen wide column">
+            <div class="ui message">
+                <div class="header">
+                    Selamat Datang, <span>{{.username}}</span>
+                </div>
+            </div>
+        </div>
+        <div class="two wide column" style="display:none">
+            <a href="https://informatika.untan.ac.id/biodata/cetak_surat.php?id=D1041221003" target="_blank"><button class="fluid ui primary button"><i class="print icon"></i>Surat Pernyataan</button></a>
+            <div class="ui fitted hidden divider"></div>
+            <a href="https://informatika.untan.ac.id/biodata/cetak_bio.php?id=D1041221003" target="_blank"><button class="fluid ui primary button"><i class="print icon"></i>Biodata Diri</button></a>
+        </div>
+
+        <div class="sixteen wide column">
+            <div class="ui stackable tabular menu">
+                <a name="tablinks" id="x" class="item  active" onclick="openTab(event, 'biodata')">BIODATA </a>
+                <a name="tablinks" class="item" onclick="openTab(event, 'riwayat-studi')">RIWAYAT STUDI</a>
+                 <a name="tablinks" class="item" onclick="openTab(event, 'pra-lirs')">PRA LIRS</a>
+                <a name="tablinks" class="item" onclick="openTab(event, 'dokumen-lain')">DOKUMEN SAYA</a>
+                 <!-- <a name="tablinks" class="item" onclick="openTab(event, 'persentase')">PERSENTASE KEHADIRAN</a> -->
+                 <a name="tablinks" class="item" onclick="openTab(event, 'kerjapraktek')">KERJA PRAKTEK</a>
+            </div>
+        </div>
+    </div>
+    <div id="biodata" name="tabcontent" class="ui stackable grid" style="display: block;">
+        <div class="one wide column"></div>
+        <div class="seven wide column">
+            <div class="ui very padded text segment">
+                <h2 class="ui medium header">DATA PRIBADI</h2>
+                <div class="ui form">
+                    <div class="field">
+                        <label>Nama Lengkap</label>
+                        <input type="text" id="data1" placeholder="Nama Lengkap">
+                    </div>
+                    <div class="field">
+                        <label>Foto</label>
+                        <img class="ui small rounded image" id="fotomahasiswa" src="../API/foto.php">
+                        <input type="file" accept="image/*" id="foto">
+                        <span class="red text">( max 2MB, .jpg/jpeg)</span>
+                    </div>
+                    <div class="field">
+                        <label>Tanda Tangan</label>
+                        <img class="ui small rounded image" id="ttdMahasiswa" src="../API/fotottd.php">
+                        <input type="file" accept="image/*" id="fotoTtdMahasiswa" onchange="checkFileInputPNG(event)">
+                        <span class="ui red text">( max 2MB, ekstensi .png)</span><span> * hapus background gambar dengan menggunakan <a href="https://www.remove.bg/" target="_blank">aplikasi ini</a></span>
+                    </div>
+                    <div class="field">
+                        <label>Tempat/Tanggal Lahir</label>
+                        <div class="two fields">
+                            <div class="field">
+                                <input type="text" id="data2" placeholder="Tempat Lahir">
+                            </div>
+                            <div class="field">
+                                <div class="ui calendar" id="date_calendar">
+                                    <div class="ui input left icon"><div class="ui popup calendar"><table class="ui celled center aligned unstackable table day"><thead><tr><th colspan="7"><span class="link">May 2025</span><span class="prev link"><i class="chevron left icon"></i></span><span class="next link"><i class="chevron right icon"></i></span></th></tr><tr><th>S</th><th>M</th><th>T</th><th>W</th><th>T</th><th>F</th><th>S</th></tr></thead><tbody><tr><td class="link adjacent disabled">27</td><td class="link adjacent disabled">28</td><td class="link adjacent disabled">29</td><td class="link adjacent disabled">30</td><td class="link">1</td><td class="link">2</td><td class="link">3</td></tr><tr><td class="link">4</td><td class="link">5</td><td class="link">6</td><td class="link">7</td><td class="link">8</td><td class="link">9</td><td class="link">10</td></tr><tr><td class="link">11</td><td class="link">12</td><td class="link today focus">13</td><td class="link">14</td><td class="link">15</td><td class="link">16</td><td class="link">17</td></tr><tr><td class="link">18</td><td class="link">19</td><td class="link">20</td><td class="link">21</td><td class="link">22</td><td class="link">23</td><td class="link">24</td></tr><tr><td class="link">25</td><td class="link">26</td><td class="link">27</td><td class="link">28</td><td class="link">29</td><td class="link">30</td><td class="link">31</td></tr><tr><td class="link adjacent disabled">1</td><td class="link adjacent disabled">2</td><td class="link adjacent disabled">3</td><td class="link adjacent disabled">4</td><td class="link adjacent disabled">5</td><td class="link adjacent disabled">6</td><td class="link adjacent disabled">7</td></tr></tbody></table></div>
+                                        <i class="calendar icon"></i>
+                                        <input type="text" id="data3" placeholder="Date">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label>Agama</label>
+                        <select class="ui fluid dropdown" id="data4">
+                            <option value="">-- Pilih Agama --</option>
+                            <option value="ISLAM">ISLAM</option>
+                            <option value="KATOLIK">KATOLIK</option>
+                            <option value="KRISTEN PROTESTAN">KRISTEN PROTESTAN</option>
+                            <option value="HINDU">HINDU</option>
+                            <option value="BUDDHA">BUDDHA</option>
+                            <option value="KONG HU CU">KONG HU CU</option>
+                            <option value="KEPERCAYAAN">KEPERCAYAAN</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Kewarganegaraan</label>
+                        <input type="text" id="data5" placeholder="Kewarganegaraan">
+                    </div>
+                    <div class="field">
+                        <label>Golongan Darah</label>
+                        <select class="ui fluid dropdown" id="data6">
+                            <option value="">-- Pilih Golongan Darah --</option>
+                            <option value="O">O</option>
+                            <option value="A">A</option>
+                            <option value="B">B</option>
+                            <option value="AB">AB</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Anak Ke-/Jumlah Saudara</label>
+                        <div class="two fields">
+                            <div class="field">
+                                <input type="text" id="data7" placeholder="Anak ke-">
+                            </div>
+                            <div class="field">
+                                <input type="text" id="data8" placeholder="Jumlah Saudara">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label>No. Telp &amp; HP</label>
+                        <div class="two fields">
+                            <div class="field">
+                                <input type="text" id="data9" placeholder="No Telp">
+                            </div>
+                            <div class="field">
+                                <input type="text" id="data10" placeholder="HP">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label>Email</label>
+                        <input type="text" id="data11" placeholder="Email">
+                    </div>
+                    <div class="inline fields">
+                        <label>Jenis Kelamin</label>
+                        <div class="field">
+                            <div class="ui radio checkbox">
+                                <input name="jk" checked="checked" type="radio" id="rad1">
+                                <label>Laki - laki</label>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="ui radio checkbox">
+                                <input name="jk" type="radio" id="rad2">
+                                <label>Perempuan</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label>Jalur Penerimaan</label>
+                        <select class="ui fluid dropdown" id="data12">
+                            <option value="">-- Pilih Jalur Penerimaan --</option>
+                            <option value="SNMPTN">SNMPTN</option>
+                            <option value="SBMPTN">SBMPTN</option>
+                            <option value="MANDIRI">MANDIRI</option>
+                            <option value="MANDIRI">LAINNYA</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Nomor Test</label>
+                        <input type="text" id="data13" placeholder="Nomor Test">
+                    </div>
+                    <div class="inline fields">
+                        <label>Beasiswa Bidik Misi</label>
+                        <div class="field">
+                            <div class="ui radio checkbox">
+                                <input name="bm" checked="checked" type="radio" id="rad3">
+                                <label>Ya</label>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="ui radio checkbox">
+                                <input name="bm" type="radio" id="rad4">
+                                <label>Tidak</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label>Alamat Di Pontianak</label>
+                        <textarea id="data14" cols="30" rows="3" placeholder="Alamat di Pontianak"></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="ui very padded text segment">
+                <h2 class="ui medium header">ASAL SEKOLAH DAN NILAI UAN</h2>
+                <div class="ui form">
+                    <div class="field">
+                        <label>Nama Sekolah</label>
+                        <input type="text" id="data15" placeholder="Nama Sekolah">
+                    </div>
+                    <div class="field">
+                        <label>Jurusan/Bidang Studi</label>
+                        <input type="text" id="data16" placeholder="Jurusan/Bidang Studi">
+                    </div>
+                    <div class="field">
+                        <label>Alamat Sekolah</label>
+                        <textarea id="data17" cols="30" rows="3" placeholder="Alamat Sekolah"></textarea>
+                    </div>
+                    <div class="field">
+                        <label>Kabupaten/Kota</label>
+                        <input type="text" id="data18" placeholder="Kabupaten/Kota">
+                    </div>
+                    <div class="field">
+                        <label>Provinsi</label>
+                        <input type="text" id="data19" placeholder="Provinsi">
+                    </div>
+                    <div class="field">
+                        <label>Jumlah Pelajaran Yang Diujikan</label>
+                        <input type="text" id="data20" placeholder="Jumlah Pelajaran Yang Diujikan">
+                    </div>
+                    <div class="field">
+                        <label>Total Nilai UN</label>
+                        <input type="text" id="data21" placeholder="Total Nilai UN">
+                    </div>
+                    <div class="field">
+                        <label>Nilai Bahasa Indonesia</label>
+                        <input type="text" id="data22" placeholder="Nilai Bahasa Indonesia">
+                    </div>
+                    <div class="field">
+                        <label>Nilai Bahasa Inggris</label>
+                        <input type="text" id="data23" placeholder="Nilai Bahasa Inggris">
+                    </div>
+                    <div class="field">
+                        <label>Nilai Matematika</label>
+                        <input type="text" id="data24" placeholder="Nilai Matematika">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="seven wide column">
+            <div class="ui very padded text segment">
+                <h2 class="ui medium header">ORANG TUA</h2>
+                <div class="ui form">
+                    <h2 class="ui small header">AYAH</h2>
+                    <div class="field">
+                        <label>Nama Ayah</label>
+                        <input type="text" id="data25" placeholder="Nama Ayah">
+                    </div>
+                    <div class="field">
+                        <label>Pekerjaan Ayah</label>
+                        <input type="text" id="data26" placeholder="Pekerjaan Ayah">
+                    </div>
+                    <div class="field">
+                        <label>Penghasilan Ayah</label>
+                        <select class="ui fluid dropdown" id="data27">
+                            <option value="">-- Pilih Range Penghasilan --</option>
+                            <option value="Kurang dari/ Sama dengan 1.000.000">Kurang dari/ Sama dengan 1.000.000</option>
+                            <option value="1.000.001 - 2.000.000">1.000.001 - 2.000.000</option>
+                            <option value="2.000.001 - 4.000.000">2.000.001 - 4.000.000</option>
+                            <option value="4.000.001 - 6.000.000">4.000.001 - 6.000.000</option>
+                            <option value="Lebih dari 6.000.000">Lebih dari 6.000.000</option>
+                            <option value="0-5 JUTA RUPIAH">0-5 JUTA RUPIAH</option>
+                            <option value="5-10 JUTA RUPIAH">5-10 JUTA RUPIAH</option>
+                            <option value="&gt; 10 JUTA RUPIAH">&gt; 10 JUTA RUPIAH</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Nomor Handphone</label>
+                        <input type="text" id="data28" placeholder="Nomor Handphone">
+                    </div>
+
+                    <h2 class="ui small header">IBU</h2>
+                    <div class="field">
+                        <label>Nama Ibu</label>
+                        <input type="text" id="data29" placeholder="Nama Ibu">
+                    </div>
+                    <div class="field">
+                        <label>Pekerjaan Ibu</label>
+                        <input type="text" id="data30" placeholder="Pekerjaan Ibu">
+                    </div>
+                    <div class="field">
+                        <label>Penghasilan Ibu</label>
+                        <select class="ui fluid dropdown" id="data31">
+                            <option value="">-- Pilih Range Penghasilan --</option>
+                            <option value="Kurang dari/ Sama dengan 1.000.000">Kurang dari/ Sama dengan 1.000.000</option>
+                            <option value="1.000.001 - 2.000.000">1.000.001 - 2.000.000</option>
+                            <option value="2.000.001 - 4.000.000">2.000.001 - 4.000.000</option>
+                            <option value="4.000.001 - 6.000.000">4.000.001 - 6.000.000</option>
+                            <option value="Lebih dari 6.000.000">Lebih dari 6.000.000</option>
+                            <option value="0-5 JUTA RUPIAH">0-5 JUTA RUPIAH</option>
+                            <option value="5-10 JUTA RUPIAH">5-10 JUTA RUPIAH</option>
+                            <option value="&gt; 10 JUTA RUPIAH">&gt; 10 JUTA RUPIAH</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Nomor Handphone</label>
+                        <input type="text" id="data32" placeholder="Nomor Handphone">
+                    </div>
+                    <div class="ui divider"></div>
+                    <div class="field">
+                        <label>Nomor Telepon Rumah</label>
+                        <input type="text" id="data33" placeholder="Nomor Telepon">
+                    </div>
+                    <div class="field">
+                        <label>Alamat Rumah</label>
+                        <textarea id="data34" cols="30" rows="3" placeholder="Alamat Rumah"></textarea>
+                    </div>
+                    <div class="field">
+                        <label>Kabupaten/Kota</label>
+                        <input type="text" id="data35" placeholder="Kabupaten/Kota">
+                    </div>
+                    <div class="field">
+                        <label>Provinsi</label>
+                        <input type="text" id="data36" placeholder="Provinsi">
+                    </div>
+                </div>
+            </div>
+            <div class="ui very padded text segment">
+                <h2 class="ui medium header">WALI (PILIHAN)</h2>
+                <div class="ui form">
+                    <div class="field">
+                        <label>Nama Wali</label>
+                        <input type="text" id="data37" placeholder="Nama Wali">
+                    </div>
+                    <div class="field">
+                        <label>Pekerjaan Wali</label>
+                        <input type="text" id="data38" placeholder="Pekerjaan Wali">
+                    </div>
+                    <div class="field">
+                        <label>Alamat Wali dan Nomor HP</label>
+                        <textarea id="data39" cols="30" rows="3" placeholder="Alamat Wali dan Nomor HP"></textarea>
+                    </div>
+                    <div class="field">
+                        <label>Kabupaten/Kota</label>
+                        <input type="text" id="data40" placeholder="Kabupaten/Kota">
+                    </div>
+                    <div class="field">
+                        <label>Provinsi</label>
+                        <input type="text" id="data41" placeholder="Provinsi">
+                    </div>
+                </div>
+            </div>
+            <div class="ui very padded text segment">
+                <h2 class="ui medium header">DOSEN PEMBIMBING AKADEMIK</h2>
+                <div class="ui form">
+                    <div class="field">
+                        <label>Dosen Pembimbing Akademik</label>
+                        <select class="ui fluid dropdown" id="data42"><option value="0">--- Pilih Dosen ---</option><option value="1">PROF. DR. HERRY SUJAINI, S.T., M.T.</option><option value="2">DR. ARIF BIJAKSANA PUTRA N, S.T., M.T.</option><option value="3">DR. YUS SHOLVA, S.T., M.T.</option><option value="4">EVA FAJA RIPANTI, S.KOM., M.MSI, PH.D.</option><option value="5">HELFI NASUTION, S.KOM., M.CS.</option><option value="6">NOVI SAFRIADI, S.T., M.T.</option><option value="7">H. HENGKY ANRA, S.T., M.KOM.</option><option value="8">HERI PRIYANTO, S.T., M.T.</option><option value="9">TURSINA, S.T., M.CS.</option><option value="10">MUHAMMAD AZHAR IRWANSYAH, S.T., M.ENG.</option><option value="11">RUDY DWI NYOTO, S.T., M.ENG.</option><option value="12">YULIANTI, S.KOM., MMSI</option><option value="13">HELEN SASTY PRATIWI, S.T., M.ENG.</option><option value="14">ANGGI SRIMURDIANTI SUKAMTO, S.T., M.T.</option><option value="15">ANGGI PERWITASARI, S.T., M.T.</option><option value="16">ENDA ESYUDHA PRATAMA, S.T., M.T.</option><option value="17">HAFIZ MUHARDI, S.T., M.KOM.</option><option value="18">Haried Novriando, S.Kom., M.Eng.</option><option value="20">Morteza Muthahhari, S.Kom., M.T.I.</option><option value="21">RINA SEPTIRIANA, S.T., M.CS.</option><option value="22">Alfian Abdul Jalid, S.Kom., M.Cs.</option><option value="23">Khairul Hafidh, S.T., M.Kom.</option><option value="24">Desepta Isna Ulumi, S.Kom, M.Kom.</option><option value="25">Niken Candraningrum, S.T., M.Cs.</option><option value="26">Fauzan Asrin, S.Kom, M. Kom.</option><option value="27">Ibnu Arif S.Kom., M.Kom.</option><option value="28">Izuardo Zulkarnain, M.T.</option><option value="29">M. Tsanauddin Farid, S.Kom., M.Eng.</option><option value="30">Rickhy Artha Octaviyana, S.Kom., M.M., M.Kom.</option><option value="31">Rifqi Anugrah, S.Kom.,M.Kom.	</option></select>
+                    </div>
+                </div>
+            </div>
+            <div class="ui yellow icon message ">
+                <i class="huge exclamation triangle icon"></i>
+                <div class="content">
+                    <div class="header">PERNYATAAN</div>
+                    <p>Demikian data ini saya isi dengan sebenar-benarnya sesuai dengan aslinya. Jika dikemudian hari
+                        data ini tidak benar, maka saya bersedia dan dapat mempertanggungjawabkannya.
+                    </p>
+                </div>
+            </div>
+            <button onclick="submitBio()" class="ui large fluid primary button">SIMPAN</button>
+        </div>
+    </div>
+
+    <div id="riwayat-studi" name="tabcontent" class="ui stackable grid " style="display: none;">
+        <div class="one wide column"></div>
+        <div class="seven wide column">
+            <div class="ui very padded text segment">
+                <div class="ui form">
+                    <div class="inline fields">
+                        <label>Semester</label>
+                        <div class="field">
+                            <select onchange="getHasilStudiSem()" class="ui fluid dropdown" id="semester">
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                                <option value="6">6</option>
+                                <option value="7">7</option>
+                                <option value="8">8</option>
+                                <option value="9">9</option>
+                                <option value="10">10</option>
+                                <option value="11">11</option>
+                                <option value="12">12</option>
+                                <option value="13">13</option>
+                                <option value="14">14</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="ui divider"></div>
+                    <div class="inline fields">
+                        <label>IPS Semester ini</label>
+                        <div class="field"><input type="text" id="ips" placeholder="IPS"></div>
+                    </div>
+                    <div class="inline fields">
+                        <label>IPK Semester ini</label>
+                        <div class="field"><input type="text" id="ipk" placeholder="IPK"></div>
+                    </div>
+                    <button onclick="submitIP()" class="ui primary button">Simpan</button>
+                    <div class="ui divider"></div>
+                    <div class="inline fields">
+                        <label>Upload LIRS</label>
+                        <div class="field"><input type="file" id="doklirs" accept="application/pdf,image/jpeg,image/gif,image/png"></div>
+                        <div class="field"><button onclick="submitBerkas(1)" class="ui primary button">Upload
+                                LIRS</button></div>
+                    </div>
+                    <div class="inline fields">
+                        <label>Upload LIHS</label>
+                        <div class="field"><input type="file" id="doklihs" accept="application/pdf,image/jpeg,image/gif,image/png"></div>
+                        <div class="field"><button onclick="submitBerkas(2)" class="ui primary button">Upload
+                                LIHS</button></div>
+                    </div>
+                    File yang diterima hanya file .pdf/.jpg/.jpeg/.png
+                </div>
+            </div>
+        </div>
+        <div class="seven wide column">
+            <div class="ui very padded text segment">
+                <canvas id="canvas"></canvas>
+                <div class="ui divider"></div>
+                <div class="ui two column stackable grid">
+                    <div class="column">
+                        <table class="ui fixed selectable unstackable celled table">
+                            <thead>
+                                <tr>
+                                    <th>Semester</th>
+                                    <th>IPS</th>
+                                    <th>IPK</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="table1">
+
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="column">
+                        <table class="ui fixed selectable unstackable celled table">
+                            <thead>
+                                <tr>
+                                    <th>Semester</th>
+                                    <th>Nama File</th>
+                                    <th></th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="table2">
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+    
+    
+    <div id="pra-lirs" name="tabcontent" class="ui stackable grid " style="display: none;">
+        <div class="one wide column"></div>
+        <div class="sixteen wide column">
+            <div class="ui very padded text segment">
+                <div class="ui form" id="formPralirs">
+                    <div class="fields">
+                        <div class="four wide field">
+                            <label>Tahun</label>
+                            <select class="ui dropdown" name="dropdownTahunPeriodePraLirs">
+                                <option value="2025">2025</option><option value="2024" selected="selected">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option>                            </select>        
+                        </div>
+                        <div class="four wide field">
+                            <label>Semester</label>
+                            <select class="ui dropdown" name="dropdownSemesterPeriodePraLirs">
+                                <option value="GASAL">GASAL</option>
+                                <option value="GENAP" selected="selected">GENAP</option>
+                            </select>        
+                        </div>
+                        <div class="two wide field">
+                            <label style="color:white">.</label>
+                            <button class="ui blue button" onclick="filterPralirs()">Filter</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="divPraLirs">
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div id="dokumen-lain" name="tabcontent" class="ui segment container" style="display: none;">
+        <div class="ui stackable grid">
+        <div class="four wide column">
+            <div class="ui secondary vertical pointing menu">
+                <a class="item" name="tabLinkDokumen" onclick="openDokumenTab(event, 'dokumenPribadiDiv')" id="xDokumen">
+                  Dokumen Pribadi
+                </a>
+                <a class="item" name="tabLinkDokumen" onclick="openDokumenTab(event, 'lembarPengesahanDiv')">
+                  Lembar Pengesahan Skripsi
+                </a>
+              </div> 
+            </div>
+        <div class="twelve wide column">
+                <div id="dokumenPribadiDiv" name="tabContentDokumen">
+                    <div class="ui secondary menu">
+                        <div class="disabled item">
+                            <h4 class="ui header">Dokumen Pribadi (Sertifikat, Piagam, dll)</h4>
+                        </div>
+                        <div class="right menu">
+                            <div class="item">
+                                <button class="ui blue icon button" onclick="showTambahDokumenPribadi()">
+                                    <i class="plus icon"></i>
+                                    Tambah Dokumen
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <table class="ui stackable celled selectable table" style="border: 1px solid #efefef" id="tableDokumenSaya">
+                        <thead>
+                            <tr>
+                                <th class="one wide">No.</th>
+                                <th>Nama Dokumen</th>
+                                <th>Tanggal Dokumen</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <div id="lembarPengesahanDiv" name="tabContentDokumen">
+                    <div class="ui secondary menu">
+                        <div class="disabled item">
+                            <h4 class="ui header">Lembar Pengesahan Skripsi (Scan)</h4>
+                        </div>
+                        <div class="right menu">
+                            <div class="item">
+                                <button class="ui blue icon button" onclick="showTambahSuratPribadi()">
+                                    <i class="plus icon"></i>
+                                    Tambah Dokumen
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <table class="ui stackable celled selectable table" style="border: 1px solid #efefef" id="tableSuratSaya">
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>Perihal</th>
+                                <th>Nomor Surat</th>
+                                <th>Tanggal Surat</th>
+                                <th>Dishare kepada</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>     
+        </div>
+    </div>
+</div>
+    
+    <div id="persentase" name="tabcontent" class="ui stackable grid" style="display: none;">
+        <div class="one wide column"></div>
+        <div class="fourteen wide column">
+            <div class="ui very padded text segment">
+                <h2 class="ui medium header">DATA PERSENTASE</h2>
+             <style type="text/css">
+                 .hide{
+                    visibility: hidden;
+                    opacity: 0;
+                    display: none;
+                 }
+             </style>
+             <div>
+            <!-- <p style="margin-bottom:5px;">Pilih Periode:</p> -->
+            <!-- <select style="color:white; background-color:#70a6ff; height:30px; font-size:15px; font-weight:bold;" name="periodenih" id="periodenih"> -->
+                <!-- <option value="356">2018/2019 - Ganjil</option> -->
+                <!-- <option value="359">2018/2019 - Genap</option> -->
+            <!-- </select> -->
+            <!-- </div> -->
+             <!-- <div class="float-left hide" style="margin: 30px 0 0px 0" id="info"> -->
+                 <!-- Pencarian Mahasiswa : <b></b> -->
+             <!-- </div> -->
+             <div class="float-right" style="margin: 20px 0 30px 0">
+                 <!-- <div class="form-inline"> -->
+                     <!-- <label>Cari Mahasiswa : </label> -->
+                     <!-- <input type="text" name="nim" id="nim" class="form-control" style="margin: 0 10px" placeholder="Masukkan NIM"> -->
+                     <!-- <button type="button" id="search" class="btn btn-primary">Cari</button> -->
+                 <!-- </div> -->
+             </div>
+             <table class="ui stackable celled selectable table" style="border: 1px solid #efefef">
+                <thead>
+                    <tr>
+                        <th>NO</th>
+                        <th>KODE MATA KULIAH</th>
+                        <th>NAMA MATA KULIAH</th>
+                        <th>JUMLAH KEHADIRAN</th>
+                        <th>MAKSIMAL ABSEN</th>
+                        <th width="30%">PERSENTASE(%)</th>
+                    </tr>
+                </thead>
+                <tbody id="data">
+                    <tr>
+                        <td colspan="10" align="center">Belum ada data.</td>
+                    </tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <div id="kerjapraktek" name="tabcontent" class="ui stackable grid" style="display: none;">
+        <div class="one wide column"></div>
+        <div class="fourteen wide column">
+            <div class="ui very padded text segment">
+                <button class="ui orange right floated icon button" onclick="showTawaranKerjaPraktekModal()"><i class="list icon"></i> Tawaran Topik Kerja Praktek</button>
+                <span class="ui red text" style="display:block">* Pastikan anda telah <b>mengisi biodata mahasiswa dan data dosen pembimbing akademik</b> di tab <b>"BIODATA"</b> agar data kerja praktek dapat diverifikasi oleh dosen PA anda.<br>* Surat pengantar KP akan diberikan setelah proposal KP diverifikasikan oleh dosen pembimbing KP</span>
+                <span class="ui text" style="display:block;">* Berkas-berkas Pengajuan KP dapat didownload di submenu SOP (Akademik -&gt; SOP) di informatika.untan.ac.id dan diupload <a href="https://drive.google.com/drive/folders/1oiXzS9zIyjUfJ3zxnDkWpywZtVl_liJ7?usp=sharing" target="_blank">disini</a></span>
+                <span class="ui text" style="display:block;margin-bottom:1rem">Pengisian data konsultasi kerja praktek dengan dosen pembimbing KP, dapat diakses melalui detail kerja praktek</span>
+                <span class="ui text" style="display:block;margin-bottom:1rem">Pengambilan Surat Pengantar KP dapat diambil dengan <b>Tata Usaha Informatika UNTAN</b></span>
+                <span class="ui text" style="display:block">Pengajuan Seminar KP dapat dilakukan dengan mengupload berkas2 pengajuan seminar KP yang dapat didownload <a href="https://informatika.untan.ac.id/biodata/berkas%20pengajuan%20seminar%20kp.zip" target="_blank">disini</a> dan diupload <a href="https://drive.google.com/drive/u/6/folders/1oiXzS9zIyjUfJ3zxnDkWpywZtVl_liJ7" target="_blank">disini</a>, kemudian lakukan konfirmasi ke <b>Tata Usaha Informatika UNTAN</b></span>
+                
+                <button class="ui blue right floated icon button" onclick="showKerjaPraktekFormModal()"><i class="add icon"></i> Tambah Data Kerja Praktek</button>
+               <div style="height:50px"></div>
+               <table class="ui selectable celled table" id="tabelKerjaPraktek">
+                 <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Topik</th>
+                        <th>Instansi</th>
+                        <th>Sem/Tahun Ajaran</th>
+                        <th>Pembimbing KP</th>
+                        <th>Status PA</th>
+                        <th>Verifikasi + Penunjukan Dosen Pembimbing</th>
+                        <th>Proposal KP</th>
+                        <th>Tanggal Selesai KP</th>
+                        <th class="three wide">Aksi</th>
+                    </tr>
+                 </thead>
+                 <tbody></tbody>
+               </table>
+            </div>
+        </div>
+    </div>
+ 
+
+    <div id="dialoghapus" class="ui tiny modal">
+        <div class="ui icon header">
+            <i class="trash icon"></i>
+            Hapus Data
+        </div>
+        <div class="content">
+            <p style="text-align:center">Apakah Yakin Mau Menghapus <span id="tujuan"></span> Ini?</p>
+        </div>
+        <div class="actions">
+            <div class="ui positive right labeled icon button">
+                <i class="checkmark icon"></i>
+                Ya
+            </div>
+            <div class="ui red deny button">
+                <i class="remove icon"></i>
+                Tidak
+            </div>
+        </div>
+    </div>
+
+    <div id="dialogUploadProposal" class="ui small modal">
+        <i class="close icon"></i>
+        <div class="ui icon header" id="titleUploadProposal">
+        </div>
+        <div class="content">
+            <div class="ui form" id="formProposalKP">
+                 <div class="required field">
+                    <label for="">File Proposal <span style="color:red">(File .pdf maks 2MB)</span></label>
+                    <input type="file" name="fileProposal" id="fileProposal" onchange="checkFileInput(event, 'pdf')" accept="application/pdf">
+                 </div>
+                 <button class="ui blue fluid button" onclick="doUploadProposal()">Upload</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="tawaranKerjaPraktekModal" class="ui fullscreen modal">
+        <i class="close icon"></i>
+        <div class="ui icon header">Tawaran Topik Kerja Praktek
+        </div>
+        <div class="scrolling content">
+            <iframe src="./bio_mhs_files/tawaran_topik_kp.html" style="width:100%;height:70vh"></iframe>
+        </div>
+    </div>
+    
+    <div id="dialogUploadBerkasKPModal" class="ui small modal">
+        <i class="close icon"></i>
+        <div class="ui icon header">Upload Berkas KP</div>
+        <div class="content">
+            <div class="ui form" id="formBerkasKP">
+                 <div class="required field">
+                    <label for="namaBerkasKPUpload">Nama Berkas</label>
+                    <div class="ui search selection dropdown"><select name="namaBerkasKPUpload" id="namaBerkasKPUpload" class="noselection">
+                        <option value="">Pilih Berkas</option>
+                        <option value="Form KP-IF-04">Form KP-IF-04</option>
+                        <option value="Form KP-IF-13">Form KP-IF-13</option>
+                    </select><i class="dropdown icon"></i><input class="search" autocomplete="off" tabindex="0"><div class="default text">Pilih Berkas</div><div class="menu" tabindex="-1"><div class="item" data-value="Form KP-IF-04" data-text="Form KP-IF-04">Form KP-IF-04</div><div class="item" data-value="Form KP-IF-13" data-text="Form KP-IF-13">Form KP-IF-13</div></div></div>
+                 </div>
+                 <div class="required field">
+                    <label for="fileBerkasKP">File <span style="color:red">(File .pdf maks 2MB)</span></label>
+                    <input type="file" name="fileBerkasKP" id="fileBerkasKP" onchange="checkFileInput(event, 'pdf')" accept="application/pdf">
+                 </div>
+                 <button class="ui blue fluid button" onclick="doUploadBerkasKP()">Upload</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="berkasKPSayaModal" class="ui fullscreen modal">
+        <i class="close icon"></i>
+        <div class="ui icon header">Berkas KP Saya</div>
+        <div class="content">
+            <div class="ui secondary menu">
+                 <div class="item">
+                    <div class="ui form">
+                        <div class="field">
+                            <label>Topik KP</label>
+                            <span id="topikKPBerkasKPSayaField"></span>
+                        </div>
+                    </div>
+                 </div>
+                 <div class="right menu">
+                    <div class="item">
+                        <button class="ui blue button" onclick="showTambahBerkasKPForm()">Tambah Berkas</button>
+                    </div>
+                 </div>
+            </div>
+            <div id="parentBerkasKPSayaTable" style="margin-top:1rem"></div>
+        </div>
+    </div>
+
+    <div id="dialoglogout" class="ui tiny modal">
+        <div class="ui icon header">
+            Logout
+        </div>
+        <div class="content">
+            <p style="text-align:center">Apakah Yakin Mau Logout?</p>
+        </div>
+        <div class="actions">
+            <div class="ui positive right labeled icon button">
+                <i class="checkmark icon"></i>
+                Ya
+            </div>
+            <div class="ui red deny button">
+                <i class="remove icon"></i>
+                Tidak
+            </div>
+        </div>
+    </div>
+
+    <div id="selesaiKPModal" class="ui tiny modal">
+        <div class="ui blue header">
+            Tandai Kerja Praktek Ini Sebagai Selesai
+        </div>
+        <div class="content">
+            <div class="ui form">
+                <div class="field">
+                    <label>Tanggal Selesai KP</label>
+                    <div class="ui calendar" id="calendarTanggalSelesaiKP">
+                        <div class="ui input left icon">
+                            <i class="calendar icon"></i>
+                            <input onkeydown="return false;" name="tanggalSelesaiField" id="tanggalSelesaiField" placeholder="Tanggal Selesai KP">
+                        </div>
+                    </div>         
+                </div>
+            </div>
+        </div>
+        <div class="actions">
+          <div class="ui cancel button">BATAL</div>
+          <div class="ui positive button">SIMPAN</div>
+        </div>
+    </div>
+    
+       <div id="lanjutkanKPModal" class="ui tiny modal">
+        <div class="ui blue header">
+            Peringatan
+        </div>
+        <div class="content">
+           <h2 class="ui center aligned icon header">
+            <i class="ui blue check icon"></i>
+            <div class="content">
+                Lanjutkan KP Ini ke periode sekarang?
+            </div>
+            </h2>
+        </div>
+        <div class="actions">
+          <div class="ui cancel button">BATAL</div>
+          <div class="ui positive button">YA</div>
+        </div>
+    </div>
+
+    <div class="ui fullscreen modal" id="kerjaPraktekFormModal">
+        <i class="close icon"></i>
+        <div class="header" id="titleKerjaPraktekForm">
+        </div>
+        <div class="scrolling content">
+            <div class="ui equal width form" id="formKerjaPraktek" style="padding-bottom:2rem">
+                <h3 class="ui blue header">Instansi</h3>
+                <div class="field">
+                 <label>Periode</label>
+                 <span id="periodeKP"></span>
+                </div>
+                <div class="fields">
+                    <div class="field">
+                        <label for="kpnamaInstansi">Nama Instansi</label>
+                        <input type="text" name="kpnamaInstansi">
+                    </div>
+                    <div class="field">
+                        <label for="kpnamaPimpinan">Nama Pimpinan</label>
+                        <input type="text" name="kpnamaPimpinan">
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="kpalamatInstansi">Alamat Instansi</label>
+                    <textarea name="kpalamatInstansi" rows="2"></textarea>
+                </div>
+                <h3 class="ui blue header">Narahubung</h3>
+                <div class="fields">
+                    <div class="field">
+                        <label for="kpnamaNarahubung">Nama Narahubung</label>
+                        <input type="text" name="kpnamaNarahubung">
+                    </div>
+                    <div class="field">
+                        <label for="kptelpNarahubung">No. Telp Narahubung</label>
+                        <input type="text" name="kptelpNarahubung">
+                    </div>
+                </div>
+                <h3 class="ui blue header">Kerja Praktek</h3>
+                <div class="field">
+                    <label for="kptopik">Topik Kerja Praktek</label>
+                    <textarea name="kptopik" rows="2"></textarea>
+                </div>
+                <div class="field" style="display:none">
+                    <label>File Draft Proposal<span class="ui red text">* File yang diterima hanya file .pdf (Maks. Ukuran File 2 MB)</span></label>
+                    <input type="file" id="fileDraftProposal" name="fileDraftProposal" accept="application/pdf">
+                </div>
+                <div class="field">
+                    <label for="kpdeskripsi">Deskripsi Topik Kerja Praktek (Draft Proposal)</label>
+                    <textarea name="kpdeskripsi" rows="2"></textarea>
+                </div>
+                <div class="field">
+                    <label>Dapat Judul Dari</label>
+                    <select class="ui fluid dropdown" name="dropdownJudulDari" id="dropdownJudulDari"><option value="0">Judul Sendiri</option><option value="0">--- Pilih Dosen ---</option><option value="1">PROF. DR. HERRY SUJAINI, S.T., M.T.</option><option value="2">DR. ARIF BIJAKSANA PUTRA N, S.T., M.T.</option><option value="3">DR. YUS SHOLVA, S.T., M.T.</option><option value="4">EVA FAJA RIPANTI, S.KOM., M.MSI, PH.D.</option><option value="5">HELFI NASUTION, S.KOM., M.CS.</option><option value="6">NOVI SAFRIADI, S.T., M.T.</option><option value="7">H. HENGKY ANRA, S.T., M.KOM.</option><option value="8">HERI PRIYANTO, S.T., M.T.</option><option value="9">TURSINA, S.T., M.CS.</option><option value="10">MUHAMMAD AZHAR IRWANSYAH, S.T., M.ENG.</option><option value="11">RUDY DWI NYOTO, S.T., M.ENG.</option><option value="12">YULIANTI, S.KOM., MMSI</option><option value="13">HELEN SASTY PRATIWI, S.T., M.ENG.</option><option value="14">ANGGI SRIMURDIANTI SUKAMTO, S.T., M.T.</option><option value="15">ANGGI PERWITASARI, S.T., M.T.</option><option value="16">ENDA ESYUDHA PRATAMA, S.T., M.T.</option><option value="17">HAFIZ MUHARDI, S.T., M.KOM.</option><option value="18">Haried Novriando, S.Kom., M.Eng.</option><option value="20">Morteza Muthahhari, S.Kom., M.T.I.</option><option value="21">RINA SEPTIRIANA, S.T., M.CS.</option><option value="22">Alfian Abdul Jalid, S.Kom., M.Cs.</option><option value="23">Khairul Hafidh, S.T., M.Kom.</option><option value="24">Desepta Isna Ulumi, S.Kom, M.Kom.</option><option value="25">Niken Candraningrum, S.T., M.Cs.</option><option value="26">Fauzan Asrin, S.Kom, M. Kom.</option><option value="27">Ibnu Arif S.Kom., M.Kom.</option><option value="28">Izuardo Zulkarnain, M.T.</option><option value="29">M. Tsanauddin Farid, S.Kom., M.Eng.</option><option value="30">Rickhy Artha Octaviyana, S.Kom., M.M., M.Kom.</option><option value="31">Rifqi Anugrah, S.Kom.,M.Kom.	</option></select>
+                </div>
+            </div>
+        </div>
+        <div class="actions">
+          <div class="ui cancel button">BATAL</div>
+          <div class="ui positive button">SIMPAN</div>
+        </div>
+      </div>
+      
+      <div class="ui small modal" id="hapusDataModal">
+        <i class="close icon"></i>
+        <div class="redHukum header">
+          Hapus Data Ini?
+        </div>
+        <div class="content">
+          <h2 class="ui center aligned icon header">
+            <i class="ui red trash icon"></i>
+            <div class="content">
+                Hapus Data Ini?
+                <div class="sub header" id="isiDataHapus"></div>
+            </div>
+        </h2>
+        </div>
+        <div class="actions">
+          <div class="ui cancel button">BATAL</div>
+          <div class="ui approve red button">HAPUS</div>
+        </div>
+      </div>
+
+      <div class="ui small modal" id="konsultasiModal">
+        <i class="close icon"></i>
+        <div class="header" id="judulFormKonsultasi">
+          -
+        </div>
+        <div class="scrolling content">
+          <div class="ui form" id="formKonsultasi">
+            <div class="field">
+                <label>Tanggal</label>
+                <div class="ui calendar" id="dateKonsultasiCalendar">
+                  <div class="ui input left icon"><div class="ui popup calendar"><table class="ui celled center aligned unstackable table day"><thead><tr><th colspan="7"><span class="link">May 2025</span><span class="prev link"><i class="chevron left icon"></i></span><span class="next link"><i class="chevron right icon"></i></span></th></tr><tr><th>S</th><th>M</th><th>T</th><th>W</th><th>T</th><th>F</th><th>S</th></tr></thead><tbody><tr><td class="link adjacent disabled">27</td><td class="link adjacent disabled">28</td><td class="link adjacent disabled">29</td><td class="link adjacent disabled">30</td><td class="link">1</td><td class="link">2</td><td class="link">3</td></tr><tr><td class="link">4</td><td class="link">5</td><td class="link">6</td><td class="link">7</td><td class="link">8</td><td class="link">9</td><td class="link">10</td></tr><tr><td class="link">11</td><td class="link">12</td><td class="link today focus">13</td><td class="link">14</td><td class="link">15</td><td class="link">16</td><td class="link">17</td></tr><tr><td class="link">18</td><td class="link">19</td><td class="link">20</td><td class="link">21</td><td class="link">22</td><td class="link">23</td><td class="link">24</td></tr><tr><td class="link">25</td><td class="link">26</td><td class="link">27</td><td class="link">28</td><td class="link">29</td><td class="link">30</td><td class="link">31</td></tr><tr><td class="link adjacent disabled">1</td><td class="link adjacent disabled">2</td><td class="link adjacent disabled">3</td><td class="link adjacent disabled">4</td><td class="link adjacent disabled">5</td><td class="link adjacent disabled">6</td><td class="link adjacent disabled">7</td></tr></tbody></table></div>
+                    <i class="calendar icon"></i>
+                    <input type="text" placeholder="Tanggal" name="dateKonsultasiField" id="dateKonsultasiField" onkeydown="return false; return false;" autocomplete="off">
+                  </div>
+                </div>
+            </div>
+            <div class="field">
+              <label for="topikField">Topik</label>
+              <textarea name="topikField" rows="2"></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="actions">
+          <div class="ui cancel button">BATAL</div>
+          <div class="ui positive button">SIMPAN</div>
+        </div>
+      </div>
+      
+      <div class="ui fullscreen modal" id="detailKonsultasiModal">
+        <i class="close icon"></i>
+        <div class="header">
+          Detail Konsultasi
+        </div>
+        <div class="content">
+          <div class="ui form">
+            <div class="two fields">
+              <div class="field">
+                <label>Konsultasi ke-</label>
+                <span id="detailKonsulKe"></span>
+              </div>
+              <div class="field">
+                <label>Topik</label>
+                <div id="detailKonsulTopik" style="white-space:pre-wrap;"></div>
+              </div>
+            </div>
+              <div class="field">
+                <label>Status Konsultasi</label>
+                <span id="detailKonsulPemb1"></span>
+                <label for="">Catatan</label>
+                <span id="catatanPemb1"></span>
+              </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ui fullscreen modal" id="kerjaPraktekDetailModal">
+        <i class="close icon"></i>
+        <div class="header">
+        Detail Data Kerja Praktek
+        </div>
+        <div class="scrolling content">
+        <div class="ui grid">
+            <div class="eight wide column">
+                <div class="ui equal width form" style="padding-bottom:2rem">
+                    <h3 class="ui blue header">Kerja Praktek</h3>
+                    <div class="fields">
+                        <div class="field">
+                            <label>Periode</label>
+                            <span id="periodeKPDetail"></span>
+                        </div>
+                        <div class="field">
+                            <label>Pembimbing KP</label>
+                            <span id="pembimbingLapanganKPDetail"></span>
+                        </div>
+                        <div class="field">
+                            <label>Verifikasi Dosen PA</label>
+                            <span id="verifPAKPDetail"></span>
+                        </div>
+                        <div class="field">
+                            <label>Verifikasi + Penunjukan Dosen Pembimbing</label>
+                            <span id="verifAdminKPDetail"></span>
+                        </div>
+                    </div>
+                    <div class="fields">
+                        <div class="field">
+                            <label>Topik Kerja Praktek</label>
+                            <span id="kptopikDetail"></span>
+                        </div>
+                        <div class="field">
+                            <label>Deskripsi (Draft Proposal)</label>
+                            <div id="kpdeskripsiDetail" style="height:250px; overflow-y:scroll"></div>
+                        </div>
+                    </div>
+                    <h3 class="ui blue header">Instansi</h3>
+                    <div class="fields">
+                        <div class="field">
+                            <label>Nama Instansi</label>
+                            <span id="kpnamaInstansiDetail"></span>
+                        </div>
+                        <div class="field">
+                            <label>Nama Pimpinan</label>
+                            <span id="kpnamaPimpinanDetail"></span>
+                        </div>
+                        <div class="field">
+                            <label>Alamat Instansi</label>
+                            <span id="kpalamatInstansiDetail"></span>
+                        </div>
+                    </div>
+                    <h3 class="ui blue header">Narahubung</h3>
+                    <div class="fields">
+                        <div class="field">
+                            <label>Nama Narahubung</label>
+                            <span id="kpnamaNarahubungDetail"></span>
+                        </div>
+                        <div class="field">
+                            <label>No. Telp Narahubung</label>
+                            <span id="kptelpNarahubungDetail"></span>
+                        </div>
+                    </div>
+                    <h3 class="ui blue header">Catatan Dari Kepala Jurusan</h3>
+                        <div class="field">
+                            <span id="kpCatatanDetail"></span>
+                        </div>   
+                    <h3 class="ui blue header">Proposal KP</h3>
+                <div class="fields">
+                    <div class="field">
+                        <label>Status Proposal</label>
+                        <span id="kpStatusProposalDetail"></span>
+                    </div>
+                    <div class="field">
+                        <label>File Proposal</label>
+                        <span id="kpFileProposalKPDetail"></span>
+                    </div>
+                </div>
+                <div class="field">
+                    <label>Komentar dari pembimbing KP mengenai proposal</label>
+                    <div id="kpCatatanProposalKPDetail" style="height:250px; overflow-y:scroll"></div>
+                </div>
+                </div>
+            </div>
+            <div class="eight wide column">
+                <div class="ui secondary menu">
+                    <div class="item">
+                      <h4 class="ui blue header">Konsultasi Dengan Pembimbing KP</h4>
+                    </div>
+                    <div class="right menu">
+                        <div class="item">
+                        <button class="ui orange icon button" title="Cetak Lembar Konsultasi" onclick="cetakLembarKonsultasiKP()"><i class="ui print icon"></i></button>
+                      </div>
+                      <div class="item">
+                        <button class="ui blue icon button" title="Tambah Data Konsultasi" onclick="showTambahKonsultasiModal()"><i class="ui plus icon"></i></button>
+                      </div>
+                    </div>
+                  </div>
+                    <table class="ui blue selectable definition celled table" id="tabelListKonsultasi">
+                      <thead>
+                        <tr>
+                          <th>Ke-</th>
+                          <th>Tanggal</th>
+                          <th>Uraian Konsultasi</th>
+                          <th>Verifikasi Pembimbing</th>
+                          <th>Aksi</th>
+                        </tr>
+                      </thead>
+                      <tbody></tbody>
+                    </table> 
+            </div>
+        </div>
+        </div>
+      </div>
+
+      <div class="ui fullscreen modal" id="dokumenFormModal">
+        <i class="close icon"></i>
+        <div class="header" id="judulModalDokumen">
+          -
+        </div>
+        <div class="scrolling content">
+            <div style="margin-bottom:1rem" id="fieldBerkasDetail">
+                <div style="font-weight:bold">Berkas</div>
+                <div id="urlBerkas">-</div>
+            </div>
+        
+            <div class="ui form" id="formDokumen">
+                <div class="required field">
+                    <label>Nama Berkas</label>
+                    <input type="text" name="namaBerkas" placeholder="Nama Berkas">
+                </div>
+                <div class="required field">
+                    <label>File <span class="ui red text">* File yang diterima hanya file .pdf/.jpg/.jpeg/.png (Maks. Ukuran File 2 MB)</span> <span class="ui blue text" id="abaikanDokumen">Abaikan jika tidak ingin mengganti file</span></label>
+                    <input type="file" id="fileDokumen" name="fileDokumen" accept="application/pdf,image/jpeg,image/gif,image/png" onchange="checkFileInput(event, 'dokumen')">
+                </div>
+                <div class="required field">
+                    <label>Tanggal Berkas</label>
+                    <div class="ui calendar" id="dokumenTanggalCalendar">
+                        <div class="ui input left icon">
+                            <i class="calendar icon"></i>
+                            <input type="text" id="dokumenTanggal" name="dokumenTanggal" placeholder="Tanggal Berkas" onkeypress="return false">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="ui form" id="formSurat">
+                <div class="required field">
+                    <label>Perihal</label>
+                    <input type="text" name="perihalSurat" placeholder="Perihal">
+                </div>
+                <div class="required field">
+                    <label>File <span class="ui red text">* File yang diterima hanya file .pdf (Maks. Ukuran File 2 MB)</span> <span class="ui blue text" id="abaikanSurat">Abaikan jika tidak ingin mengganti file</span></label>
+                    <input type="file" id="fileSurat" name="fileSurat" accept="application/pdf">
+                </div>
+                <div class="required field">
+                    <label>Nomor Surat</label>
+                    <input type="text" name="nomorSurat" placeholder="Nomor Surat">
+                </div>
+                <div class="required field">
+                    <label>Tanggal Surat</label>
+                    <div class="ui calendar" id="suratTanggalCalendar">
+                        <div class="ui input left icon">
+                            <i class="calendar icon"></i>
+                            <input type="text" id="suratTanggal" name="suratTanggal" placeholder="Tanggal Surat" onkeypress="return false">
+                        </div>
+                    </div>
+                </div>
+                <div class="field">
+                    <label>Keterangan</label>
+                    <textarea rows="3" name="keteranganSurat"></textarea>
+                </div>
+                <div class="required field">
+                    <label>Share kepada</label>
+                    <div class="ui fluid search dropdown selection multiple"><select multiple="" id="enrollDosen" name="enrollSurat" class="noselection">
+                        <option value="17">Anggi Perwitasari, S.T., M.T.</option><option value="15">Anggi Srimurdianti, S.T., M.T.</option><option value="20">Dr. Arif BPN, S.T., M.T.</option><option value="19">Dr. Herry Sujaini, S.T., M.T.</option><option value="26">Dr. Yus Sholva, S.T., M.T.</option><option value="22">Enda Esyudha, S.T., M.T</option><option value="18">Eva Faja Ripanti, S.Kom, MMSI, Ph.D.</option><option value="25">H. Hengky Anra, S.T., M.Kom</option><option value="23">Hafiz Muhardi, S.T., M.Kom</option><option value="29">Haried Novriando, S.Kom.,M.Eng</option><option value="11">Helen Sasty Pratiwi, S.T., M.Eng.</option><option value="24">Helfi Nasution, S.Kom., M.Cs.</option><option value="27">Heri Priyanto, S.T., M.T.</option><option value="21">M. Azhar Irwansyah, S.T., M.Eng</option><option value="30">Morteza Muthahhari, S.Kom., M. T. I.</option><option value="2">Novi Safriadi, S.T., M.T.</option><option value="36">Rina Septiriana, S.T., M.Cs.</option><option value="13">Rudy Dwi Nyoto, S.T., M.Eng.</option><option value="35">tes dosen</option><option value="16">Tursina, S.T., M.Cs.</option><option value="14">Yulianti, S.Kom., MMSI</option>                    </select><i class="dropdown icon"></i><input class="search" autocomplete="off" tabindex="0"><span class="sizer"></span><div class="text"></div><div class="menu" tabindex="-1"><div class="item" data-value="17" data-text="Anggi Perwitasari, S.T., M.T.">Anggi Perwitasari, S.T., M.T.</div><div class="item" data-value="15" data-text="Anggi Srimurdianti, S.T., M.T.">Anggi Srimurdianti, S.T., M.T.</div><div class="item" data-value="20" data-text="Dr. Arif BPN, S.T., M.T.">Dr. Arif BPN, S.T., M.T.</div><div class="item" data-value="19" data-text="Dr. Herry Sujaini, S.T., M.T.">Dr. Herry Sujaini, S.T., M.T.</div><div class="item" data-value="26" data-text="Dr. Yus Sholva, S.T., M.T.">Dr. Yus Sholva, S.T., M.T.</div><div class="item" data-value="22" data-text="Enda Esyudha, S.T., M.T">Enda Esyudha, S.T., M.T</div><div class="item" data-value="18" data-text="Eva Faja Ripanti, S.Kom, MMSI, Ph.D.">Eva Faja Ripanti, S.Kom, MMSI, Ph.D.</div><div class="item" data-value="25" data-text="H. Hengky Anra, S.T., M.Kom">H. Hengky Anra, S.T., M.Kom</div><div class="item" data-value="23" data-text="Hafiz Muhardi, S.T., M.Kom">Hafiz Muhardi, S.T., M.Kom</div><div class="item" data-value="29" data-text="Haried Novriando, S.Kom.,M.Eng">Haried Novriando, S.Kom.,M.Eng</div><div class="item" data-value="11" data-text="Helen Sasty Pratiwi, S.T., M.Eng.">Helen Sasty Pratiwi, S.T., M.Eng.</div><div class="item" data-value="24" data-text="Helfi Nasution, S.Kom., M.Cs.">Helfi Nasution, S.Kom., M.Cs.</div><div class="item" data-value="27" data-text="Heri Priyanto, S.T., M.T.">Heri Priyanto, S.T., M.T.</div><div class="item" data-value="21" data-text="M. Azhar Irwansyah, S.T., M.Eng">M. Azhar Irwansyah, S.T., M.Eng</div><div class="item" data-value="30" data-text="Morteza Muthahhari, S.Kom., M. T. I.">Morteza Muthahhari, S.Kom., M. T. I.</div><div class="item" data-value="2" data-text="Novi Safriadi, S.T., M.T.">Novi Safriadi, S.T., M.T.</div><div class="item" data-value="36" data-text="Rina Septiriana, S.T., M.Cs.">Rina Septiriana, S.T., M.Cs.</div><div class="item" data-value="13" data-text="Rudy Dwi Nyoto, S.T., M.Eng.">Rudy Dwi Nyoto, S.T., M.Eng.</div><div class="item" data-value="35" data-text="tes dosen">tes dosen</div><div class="item" data-value="16" data-text="Tursina, S.T., M.Cs.">Tursina, S.T., M.Cs.</div><div class="item" data-value="14" data-text="Yulianti, S.Kom., MMSI">Yulianti, S.Kom., MMSI</div></div></div>
+                </div>
+            </div>
+            <div style="height:4rem"></div>
+        </div>
+        <div class="actions">
+          <div class="ui cancel button">BATAL</div>
+          <div class="ui positive button">SIMPAN</div>
+        </div>
+      </div>
+<script defer="" src="./bio_mhs_files/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon="{&quot;rayId&quot;:&quot;93f136980c2b3f6f&quot;,&quot;serverTiming&quot;:{&quot;name&quot;:{&quot;cfExtPri&quot;:true,&quot;cfL4&quot;:true,&quot;cfSpeedBrain&quot;:true,&quot;cfCacheStatus&quot;:true}},&quot;version&quot;:&quot;2025.4.0-1-g37f21b1&quot;,&quot;token&quot;:&quot;6cdcfb6c173f4f2badb95846bd31b877&quot;}" crossorigin="anonymous"></script>
+
+
+<script>
+    function showTawaranKerjaPraktekModal(){
+        $('#tawaranKerjaPraktekModal').modal('show');
+    }
+</script>
+<!-- <script type="text/javascript">
+    function loadScore(nim){
+        $('#data').html('');
+        $.ajax({
+            type: 'GET',
+            url: 'score/api.php?type=GETSELECTED&nim='+nim,
+            beforeSend: function(){
+                $('#data').html('<tr><td colspan="10" align="center"><img src="http://beauty-istanbul.com/wp-content/themes/beautyIstanbul/images/loader.gif" width="50px">Mohon tunggu sebentar</td></tr>');
+            },
+            success: function(response) {
+                $('#data').html('');
+                $.each(response,function(i){
+                    var no = (parseInt(i)+1);
+                    if (response[i]['skor']>=75&&response[i]['skor']<=85) {
+                        var bg = "bg-warning";
+                        //var info = "Ayo semangat masuk terus";
+                    }else if (response[i]['skor']>85) {
+                        var bg = "bg-success";
+                        //var info = "Mantap!";
+                    }else{
+                        var bg = "bg-danger";
+                        //var info = "Wah gawat! Kamu jarang masuk ya";
+                    }
+                    let info = '';
+                    var content = `<tr><td>${no}</td><td>${response[i]['kodemk']}</td><td>${response[i]['namamk']}</td><td>${response[i]['jumlah_kehadiran']} Kali</td><td>${response[i]['total_pertemuan']} Kali </td><td>
+                        <div class="ui indicating progress" data-percent="${response[i]['skor']}">
+                            <div class="bar">
+                                <div class="progress"></div>
+                            </div>
+                            <div class="label">${info}</div>
+                        </div></tr>`;
+                    $('#data').append(content);
+                    $('.ui.indicating.progress').progress();
+                });
+            },
+            error: function(e){
+                $('#ips').html("IPS : 0");
+                $('#ipk').html("IPK : 0");
+                $('#sks').html("SKS : 0");
+                $('#program_studi').html("Tidak Ditemukan");
+                $('#data').html("<tr><td colspan='10' align='center'>Tidak ada data presensi.</td></tr>");
+                // $('#data').html("<tr><td colspan='10' align='center'>Error : "+e.status+" "+e.statusText+"</td></tr>");
+            }
+        });
+    }
+
+    function loadInfo(nim){
+        $('#info').html('');
+        $('#info').removeClass('hide');
+        $.ajax({
+            type: 'GET',
+            url: 'score/api.php?type=GETINFO&nim='+nim,
+            beforeSend: function(){
+                $('#info').html('<img src="http://beauty-istanbul.com/wp-content/themes/beautyIstanbul/images/loader.gif" width="30px"> Sedang mencari data mahasiswa di PDDIKTI ...');
+            },
+            success: function(info) {
+                $('#info').html('Pencarian Mahasiswa : <b>'+nim+' - '+info.nama+'</b>');
+            },
+            error: function(e){
+                $('#info').html('Error');
+            }
+        });
+    }
+    $(document).ready(function(){
+        var nim = "D1041221003";
+        loadScore(nim);
+        $('#search').click(function(){
+            var nim_search = $('#nim').val();
+            loadScore(nim_search);
+            loadInfo(nim_search);
+        });
+    });
+</script> -->
+</body></html>

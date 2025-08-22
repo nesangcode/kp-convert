@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Web Page</title>
+    <link rel="stylesheet" type="text/css" href="../assets/semantic/semantic.css">
+    <!-- DataTables CSS (jika perlu) -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
+  </head>
+  <body>
+  <div style="position: absolute; top: 20px; left: 20px; z-index: 1000;">
+    <a href="/dashboard" class="ui blue button">
+      <i class="chart bar icon"></i>
+      Dashboard
+    </a>
+  </div>
+
+  <div style="position: absolute; top: 20px; right: 20px; z-index: 1000;">
+    <button class="ui red button" onclick="logout()">
+      <i class="sign out icon"></i>
+      Logout
+    </button>
+  </div>
+  <div style="width: 85%; margin:auto;" id="kerjapraktek" name="tabcontent" class="ui stackable grid" style="display: block;">
+      <div class="one wide column"></div>
+      <div class="fourteen wide column">
+        <div class="ui very padded text segment">
+          <select name="gender" class="ui dropdown" id="select">
+            <option value="">Gender</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+          </select>
+          <button class="ui blue right floated icon button" onclick="if (!window.__cfRLUnblockHandlers) return false; showKerjaPraktekFormModal()">
+            <i class="add icon"></i> Beta </button>
+          <div style="height:50px"></div>
+          <div id="tabelKerjaPraktek_wrapper" class="dataTables_wrapper dt-semanticUI no-footer">
+            <div class="ui stackable grid">
+              <div class="row">
+                <div class="eight wide column">
+                  <div class="dataTables_length" id="tabelKerjaPraktek_length"></div>
+                </div>
+                <div class="right aligned eight wide column"></div>
+              </div>
+              <div class="row dt-table">
+                <div class="sixteen wide column">
+                  <table class="ui selectable celled table dataTable no-footer" id="tabelKerjaPraktek" role="grid" aria-describedby="tabelKerjaPraktek_info" style="width: 100%">
+                    <thead>
+                      <tr role="row">
+                        <th class="sorting_disabled" rowspan="1" colspan="1">No.</th>
+                        <th class="sorting_disabled" rowspan="1" colspan="1">Foto</th>
+                        <th class="sorting_disabled" rowspan="1" colspan="1">NIM</th>
+                        <th class="sorting_disabled" rowspan="1" colspan="1">Nama Lengkap</th>
+                        <th class="three wide sorting_disabled" rowspan="1" colspan="1">Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                  </table>
+                  <div id="tabelKerjaPraktek_processing" class="dataTables_processing ui segment" style="display: none;">Processing...</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ui dimmer modals page transition hidden">
+      <div class="ui modal front transition hidden" id="mahasiswaDetailModal">
+        <i class="close icon"></i>
+        <div class="header"> Detail Data Mahasiswa </div>
+        <div class="scrolling content">
+          <div class="ui two column centered grid">
+            <div class="column" >
+              <div class="ui form" style="padding-bottom:2rem">
+                <h3 class="ui blue header">Biodata Mahasiswa</h3>
+                  <div class="field">
+                    <label>NIM</label>
+                    <span id="nim_mhs">-</span>
+                  </div>
+                  <div class="field">
+                    <label>Foto</label>
+                    <span id="foto_mhs">-</span>
+                  </div>
+                  <div class="fields">
+                    <div class="field">
+                      <label>Nama Lengkap</label>
+                      <span id="nama_mhs">-</span>
+                    </div>
+                    <div class="field">
+                      <label>Asal Instansi</label>
+                      <span id="asalinstansi_mhs">-</span>
+                    </div>
+                  </div>
+                  <div class="fields">
+                    <div class="field">
+                      <label>NIK</label>
+                      <span id="nik_mhs">-</span>
+                    </div>
+                    <div class="field">
+                      <label>NISN</label>
+                      <span id="nisn_mhs">-</span>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label>Jenis Kelamin</label>
+                    <span id="jk_mhs">-</span>
+                  </div>
+                  <div class="field">
+                    <label>Agama</label>
+                    <span id="agama_mhs">-</span>
+                  </div>
+                  <div class="fields">
+                    <div class="field">
+                      <label>Tempat Lahir</label>
+                      <span id="tempatlahir_mhs">-</span>
+                    </div>
+                    <div class="field">
+                      <label>Tanggal Lahir</label>
+                      <span id="tanggallahir_mhs">-</span>
+                    </div>
+                  </div>
+
+
+                  <h3 class="ui blue header">Data Domisili</h3>
+                  <div class="field">
+                    <label>Alamat</label>
+                    <span id="alamat_mhs">-</span>
+                  </div>
+                  <div class="fields">
+                    <div class="field">
+                      <label>RT</label>
+                      <span id="rt_mhs">-</span>
+                    </div>
+                    <div class="field">
+                      <label>RW</label>
+                      <span id="rw_mhs">-</span>
+                    </div>
+                  </div>
+                  <div class="fields">
+                    <div class="field">
+                      <label>Dusun</label>
+                      <span id="dusun_mhs">-</span>
+                    </div>
+                    <div class="field">
+                      <label>Desa/Kelurahan</label>
+                      <span id="kelurahan_mhs">-</span>
+                    </div>
+                  </div>
+                  <div class="fields">
+                    <div class="field">
+                      <label>Kecamatan</label>
+                      <span id="kecamatan_mhs">-</span>
+                    </div>
+                    <div class="field">
+                      <label>Kabupaten/Kota</label>
+                      <span id="kabkota_mhs">-</span>
+                    </div>
+                  </div>
+                  <div class="fields">
+                    <div class="field">
+                      <label>Provinsi</label>
+                      <span id="provinsi_mhs">-</span>
+                    </div>
+                    <div class="field">
+                      <label>Kode Pos</label>
+                      <span id="kodepos_mhs">-</span>
+                    </div>
+                  </div>
+              </div>
+            </div>
+            <div class="column" >
+              <div class="ui form" style="padding-bottom:2rem">
+                <div class="field">
+                  <label>No. HP</label>
+                  <span id="nohp_mhs">-</span>
+                </div>
+                <div class="field">
+                  <label>Email Pribadi</label>
+                  <span id="emailpribadi_mhs">-</span>
+                </div>
+                <div class="field">
+                  <label>Email Kampus</label>
+                  <span id="emailkampus_mhs">-</span>
+                </div>
+                <div class="field">
+                  <label>Berkebutuhan Khusus</label>
+                  <span id="berkebutuhankhusus_mhs">-</span>
+                </div>
+                <div class="field">
+                  <label>Tanggal Lahir Ijazah Elektronik</label>
+                  <span id="tanggallahirijazahelektronik_mhs">-</span>
+                </div>
+                <div class="field">
+                  <label>Penerima Beasiswa</label>
+                  <span id="penerimabeasiswa_mhs">-</span>
+                </div>
+
+                <h3 class="ui blue header">Data Orang Tua</h3>
+                <div class="fields">
+                  <div class="field">
+                    <label>Nama Ayah</label>
+                    <span id="namaayah_mhs">-</span>
+                  </div>
+                  <div class="field">
+                    <label>Pekerjaan Ayah</label>
+                    <span id="pekerjaanayah_mhs">-</span>
+                  </div>
+                </div>
+                <div class="fields">
+                  <div class="field">
+                    <label>Penghasilan Ayah</label>
+                    <span id="penghasilanayah_mhs">-</span>
+                  </div>
+                  <div class="field">
+                    <label>Berkebutuhan Khusus (Ayah)</label>
+                    <span id="khususayah_mhs">-</span>
+                  </div>
+                </div>
+                <div class="fields">
+                  <div class="field">
+                    <label>Nama Ibu</label>
+                    <span id="namaibu_mhs">-</span>
+                  </div>
+                  <div class="field">
+                    <label>Pekerjaan Ibu</label>
+                    <span id="pekerjaanibu_mhs">-</span>
+                  </div>
+                </div>
+                <div class="fields">
+                  <div class="field">
+                    <label>Penghasilan Ibu</label>
+                    <span id="penghasilanibu_mhs">-</span>
+                  </div>
+                  <div class="field">
+                    <label>Berkebutuhan Khusus (Ibu)</label>
+                    <span id="khususibu_mhs">-</span>
+                  </div>
+                </div>
+                <h3 class="ui blue header">Nilai UN</h3>
+                <div class="field">
+                  <label>Nilai Bahasa Indonesia</label>
+                  <span id="nilaibindo_mhs">-</span>
+                </div>
+                <div class="field">
+                  <label>Nilai Bahasa Inggris</label>
+                  <span id="nilaibing_mhs">-</span>
+                </div>
+                <div class="field">
+                  <label>Nilai Matematika</label>
+                  <div class="ui fluid input"><span id="nilaimtk_mhs">-</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <!-- DataTables JS -->
+  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+  <script src="../assets/semantic/semantic.js"></script>
+  <script src="../assets/app.js"></script>
+</html>

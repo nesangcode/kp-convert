@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<!-- saved from url=(0040)https://informatika.untan.ac.id/biodata/ -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>Login</title>
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <link rel="shortcut icon" href="./index_files/untan.svg">
+  <link rel="stylesheet" href="./index_files/semantic.css" type="text/css" charset="utf-8">
+  <link href="./index_files/stylelogin.css" rel="stylesheet" type="text/css">
+  <script src="./index_files/jquery-3.3.1.js.download"></script>
+  <script src="./index_files/semantic.min.js.download"></script>
+
+  <!-- Fomantic/Semantic UI CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fomantic-ui@2.9.2/dist/semantic.min.css">
+
+  <!-- Fomantic/Semantic UI JS -->
+  <script src="https://cdn.jsdelivr.net/npm/fomantic-ui@2.9.2/dist/semantic.min.js"></script>
+
+  <style id="highlight-mengshou-style">
+    .highlight-mengshou-wrap {
+        background: #ff9;
+        cursor: pointer;
+    }
+    .highlight-mengshou-wrap.active {
+        background: #ffb;
+    }
+</style></head>
+
+<body cz-shortcut-listen="true" data-new-gr-c-s-check-loaded="14.1103.0" data-gr-ext-installed="">
+  <div>
+    <div id="login" class="webLogin bordered">
+      <div class="content">
+        <h2 class="ui icon header" style="width:100%">
+          <img src="./index_files/untan.svg" alt="Logo" class="ui image">
+          <div class="blueColor content">
+            Modul Integrasi Biodata SATU UNTAN
+            <div class="sub header">Teknik Informatika<br>Universitas Tanjungpura</div>
+          </div>
+        </h2>       
+          <form class="ui form" style="margin-top:1rem">
+            <div class="field" id="usernameField">
+              <label class="blueColor">Username</label>
+              <input type="text" placeholder="Username" id="usernameData">
+            </div>
+            <div class="field" id="passwordField">
+              <label class="blueColor">Password</label>
+              <div class="ui icon input">
+                <input type="password" id="passwordData" placeholder="Password">
+                <i id="iconPassword" class="eye slash link icon" onclick="hideShowPassword()"></i>
+              </div>
+            </div>
+            <div class="ui hidden divider"></div>
+            <button class="ui blue fluid button" type="button" id="btnLogin">Login</button>
+          </form>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Add the event listener with async/await
+    document.getElementById("btnLogin").onclick = async () => {
+      const result = await login();
+    };
+
+    function setLevelActivity(){
+      const level = $('#userLevel').val();
+      if(level === "MAHASISWA"){
+        $('#passwordField').hide();
+      }else{
+        $('#passwordField').show();
+      }
+    }
+
+    function hideShowPassword() {
+      var x = document.getElementById("passwordData");
+      var y = document.getElementById("iconPassword");
+      if (x.type === "password") {
+        x.type = "text";
+        y.className = "ui eye link icon";
+      } else {
+        x.type = "password";
+        y.className = "ui eye slash link icon";
+      }
+    }
+
+    async function login(){
+      const username = document.getElementById('usernameData');
+      const password = document.getElementById('passwordData');
+      const usernameField = document.getElementById('usernameField');
+      const passwordField = document.getElementById('passwordField');
+      const btnLogin = document.getElementById('btnLogin');
+
+      let lanjut = true;
+
+      if(username.value.trim() === ""){
+        usernameField.className = 'field error';
+        lanjut = false;
+      }else{
+        usernameField.className = 'field';
+      }
+
+      if(password.value.trim() === ""){
+        passwordField.className = 'field error';
+        lanjut = false;
+      }else{
+        passwordField.className = 'field';
+      }
+
+      if(!lanjut){
+        showToast('warning','Username dan password tidak boleh kosong');
+        return;
+      }
+
+      btnLogin.className += " loading";
+      try {
+        const res = await fetch("/api/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ "username": username.value, "password": password.value }),
+          credentials: "include"
+        });
+
+        const data = await res.json();
+        btnLogin.classList.remove("loading");
+
+        if (res.ok) {
+          showToast('success', 'Login berhasil');
+          window.location.href = `/profile`;
+        } else {
+          if (res.status === 401) {
+            showToast('error', 'Username atau password salah');
+          } else {
+            showToast('error', 'Login gagal, coba lagi nanti');
+          }
+        }
+      } catch (error) {
+        // This will catch network errors (e.g., if the server is down)
+        btnLogin.classList.remove("loading");
+        showToast('error', 'Terjadi masalah koneksi. Silakan coba lagi');
+      }
+
+
+    }
+
+    function showToast(status, pesan){
+      $('body')
+              .toast({
+                class: status,
+                message: pesan
+              })
+      ;
+    }
+  </script>
+</body>
